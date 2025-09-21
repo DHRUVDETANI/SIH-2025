@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mann Mitra | Your Student Wellness Companion</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #0077B6;
+            --secondary-color: #00B4D8;
+            --accent-color: #ffb703;
+            --dark-color: #03045E;
+            --light-gray-color: #F0F4F8; /* Lighter background for sections */
+            --gray-color: #6C757D;
+            --white-color: #FFFFFF;
+            --success-color: #2a9d8f;
+            --danger-color: #e63946;
+            --warning-color: #fca311;
+
+            --body-bg: var(--white-color);
+            --text-color: #34495e; /* Slightly darker for better readability */
+            --heading-color: var(--dark-color);
+            --card-bg: var(--white-color);
+            --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); /* More subtle shadow */
+            --border-color: #e0e6ed;
+
+            --font-family-primary: 'Inter', sans-serif; /* Modern sans-serif */
+            --font-family-secondary: 'Roboto', sans-serif; /* For body text, good readability */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --transition-speed: 0.3s ease;
+        }
+
+        body.dark-mode {
+            --body-bg: #1A202C;
+            --card-bg: #2D3748;
+            --light-gray-color: #222B36; /* Darker background for sections */
+            --heading-color: #E2E8F0;
+            --text-color: #A0AEC0;
+            --primary-color: #00B4D8;
+            --secondary-color: #0077B6;
+            --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+            --border-color: #4A5568;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-family-secondary);
+            background-color: var(--body-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        section { padding: 4rem 0; animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-family-primary);
+            color: var(--heading-color);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 3.2rem; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 2.5rem; }
+        h3 { font-size: 1.8rem; }
+        h4 { font-size: 1.2rem; color: var(--primary-color); }
+
+        p { margin-bottom: 1rem; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 2rem;
+            background-image: linear-gradient(45deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--white-color) !important;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 180, 216, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 180, 216, 0.5);
+        }
+        .btn.secondary {
+            background-image: none;
+            background-color: var(--gray-color);
+            color: var(--white-color) !important;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+        .btn.secondary:hover {
+            background-color: #5a6268;
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.5);
+        }
+        .btn i { margin-right: 0.5rem; }
+
+        .hidden { display: none !important; }
+
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--body-bg); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        #preloader.fade-out { opacity: 0; pointer-events: none; }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 5px solid var(--border-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- Auth Pages --- */
+        .auth-page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--light-gray-color);
+            z-index: 5000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 1; transition: opacity 0.5s ease;
+        }
+        .auth-container {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            width: 90%; max-width: 450px;
+            animation: slideIn 0.5s ease-out;
+            border: 1px solid var(--border-color);
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .auth-logo {
+            display: flex; align-items: center; justify-content: center;
+            gap: 12px; margin-bottom: 1.5rem;
+        }
+        .auth-logo img { height: 45px; }
+        .auth-logo span { font-size: 2rem; font-weight: 700; color: var(--heading-color); font-family: var(--font-family-primary); }
+        .auth-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            color: var(--heading-color);
+            font-weight: 600;
+        }
+        .input-group { position: relative; margin-bottom: 1.5rem; }
+        .input-group i {
+            position: absolute; left: 18px; top: 50%;
+            transform: translateY(-50%); color: var(--gray-color);
+            transition: color 0.3s; font-size: 1.1rem;
+        }
+        .input-group input {
+            width: 100%; padding: 1rem 1rem 1rem 50px;
+            border: 1px solid var(--border-color);
+            background: var(--body-bg); color: var(--text-color);
+            border-radius: var(--border-radius-sm); font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+            outline: none;
+        }
+        .input-group input:focus + i { color: var(--primary-color); }
+        .auth-container .btn { width: 100%; padding: 1rem; margin-top: 1.5rem; }
+        .error-message { color: var(--danger-color); height: 1.2em; font-size: 0.9rem; transition: opacity 0.3s; margin-top: -1rem; margin-bottom: 0.5rem; }
+        .form-switch-link { margin-top: 2rem; font-size: 0.95rem; color: var(--text-color); }
+        .form-switch-link a { color: var(--primary-color); text-decoration: none; font-weight: 600; cursor: pointer; transition: color var(--transition-speed); }
+        .form-switch-link a:hover { text-decoration: underline; }
+
+        /* New Auth Feature: Role Selection */
+        .role-selection {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .role-selection button {
+            background-color: var(--light-gray-color);
+            color: var(--heading-color);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .role-selection button:hover {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.2);
+        }
+        .role-selection button.selected {
+            background-image: linear-gradient(45deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--white-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 6px 20px rgba(0, 180, 216, 0.3);
+            transform: translateY(-2px);
+        }
+        .auth-forms { display: none; } /* Hide forms until role is selected */
+
+
+        /* --- Header Reorganization --- */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--card-shadow);
+            padding: 0.8rem 0;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header .logo {
+            font-family: var(--font-family-primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--heading-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+            flex-shrink: 0; /* Prevent logo from shrinking */
+        }
+        .header .logo:hover { color: var(--primary-color); }
+        
+        .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Center navigation links */
+            flex-grow: 1; /* Allow it to take up space */
+        }
+        .main-nav ul {
+            display: flex; list-style: none; align-items: center; margin: 0; padding: 0;
+        }
+        .main-nav ul li { margin: 0 0.5rem; }
+        .main-nav a {
+            text-decoration: none; color: var(--text-color);
+            padding: 0.6rem 1rem; font-weight: 600;
+            cursor: pointer; position: relative;
+            transition: color var(--transition-speed);
+        }
+        .main-nav a:hover { color: var(--primary-color); }
+        .main-nav a::after {
+            content: ''; position: absolute; bottom: -5px; left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: calc(100% - 20px); height: 3px;
+            background-color: var(--primary-color);
+            transition: transform 0.3s ease-out;
+        }
+        .main-nav a:hover::after, .main-nav a.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-shrink: 0; /* Prevent actions from shrinking */
+        }
+        .search-box { position: relative; display: flex; align-items: center; }
+        .search-box input {
+            padding: 0.6rem 1rem 0.6rem 2.2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            background-color: var(--light-gray-color);
+            color: var(--text-color); font-size: 0.9rem;
+            transition: all 0.3s ease; width: 40px; /* Start as a circle */
+            cursor: pointer;
+        }
+        .search-box input:focus {
+            width: 200px;
+            cursor: text;
+            padding-left: 2.5rem;
+        }
+        .search-box i {
+            position: absolute; left: 0.8rem;
+            color: var(--gray-color); font-size: 0.9rem;
+            pointer-events: none;
+        }
+        .profile-dropdown-container { position: relative; cursor: pointer; }
+        .profile-pic {
+            width: 40px; height: 40px; border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; color: var(--white-color);
+            overflow: hidden; border: 2px solid var(--primary-color);
+        }
+        .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-dropdown {
+            position: absolute; top: 130%; right: 0;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-md); box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color); min-width: 220px;
+            padding: 0.5rem 0; z-index: 1001;
+            opacity: 0; visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .profile-dropdown a {
+            display: flex; align-items: center; gap: 0.7rem;
+            padding: 0.8rem 1.2rem; color: var(--text-color);
+            text-decoration: none; font-weight: 500;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+        .profile-dropdown a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .profile-dropdown a i { font-size: 1rem; color: var(--gray-color); transition: color 0.2s ease; }
+        .profile-dropdown a:hover i { color: var(--primary-color); }
+        .profile-dropdown hr { border: none; border-top: 1px solid var(--border-color); margin: 0.5rem 0; }
+        .profile-dropdown-settings {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0.5rem 1.2rem;
+        }
+        .lang-switcher { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+        .lang-switcher button, .theme-toggle {
+            background: none; border: none; color: var(--heading-color);
+            font-size: 1.3rem; cursor: pointer;
+            padding: 0.2rem 0.5rem; transition: color var(--transition-speed);
+        }
+        .lang-switcher button:hover, .theme-toggle:hover { color: var(--primary-color); }
+        .lang-switcher button.active { color: var(--primary-color); font-weight: 700; text-decoration: underline; }
+
+        .notification-icon-container { position: relative; }
+        .notification-icon-container button {
+            background: none; border: none; color: var(--heading-color);
+            font-size: 1.3rem; cursor: pointer; padding: 0.2rem 0.5rem;
+            transition: color var(--transition-speed); position: relative;
+        }
+        .notification-icon-container button:hover { color: var(--primary-color); }
+        .notification-count {
+            position: absolute; top: -5px; right: 0px;
+            background-color: var(--danger-color); color: var(--white-color);
+            font-size: 0.7rem; font-weight: 700; border-radius: 50%;
+            padding: 2px 6px; min-width: 20px; text-align: center; line-height: 1;
+        }
+        .notification-dropdown {
+            position: absolute; top: 130%; right: 0;
+            background-color: rgba(var(--card-bg-rgb), 0.9);
+            backdrop-filter: blur(8px); border-radius: var(--border-radius-md);
+            box-shadow: var(--card-shadow); border: 1px solid var(--border-color);
+            min-width: 300px; max-width: 350px; max-height: 400px;
+            overflow-y: auto; padding: 0.5rem 0; z-index: 1001;
+            opacity: 0; visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        }
+        .notification-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .notification-dropdown h4 {
+            font-size: 1.1rem; margin: 0.5rem 1rem; color: var(--heading-color);
+            border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;
+        }
+        .notification-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);
+            color: var(--text-color); text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .notification-item:last-child { border-bottom: none; }
+        .notification-item:hover { background-color: var(--light-gray-color); }
+        .notification-item i { font-size: 1rem; color: var(--primary-color); flex-shrink: 0; margin-top: 3px; }
+        .notification-item .content { flex-grow: 1; }
+        .notification-item .content strong { display: block; font-size: 0.95rem; color: var(--heading-color); margin-bottom: 3px; }
+        .notification-item .content span { font-size: 0.85rem; color: var(--gray-color); }
+        .notification-item .timestamp { font-size: 0.75rem; color: var(--gray-color); flex-shrink: 0; margin-left: auto; }
+        .notification-dropdown .no-notifications {
+            padding: 1rem; text-align: center; color: var(--gray-color);
+            font-style: italic; font-size: 0.9rem;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: none; /* Hidden on desktop */
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--heading-color);
+            z-index: 1003;
+        }
+        .mobile-nav-container { display: none; }
+
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--card-bg);
+            color: var(--gray-color);
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Page Specific Styles --- */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* --- Hero Section --- */
+        #hero { background-color: var(--light-gray-color); padding: 6rem 0; border-bottom: 1px solid var(--border-color); }
+        .hero-content {
+            display: grid; grid-template-columns: 1fr 1fr;
+            align-items: center; gap: 4rem; text-align: left;
+        }
+        .hero-content .hero-text { max-width: 600px; }
+        .hero-content h1 { font-size: 3.8rem; margin-bottom: 1.5rem; }
+        .hero-content p { font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: var(--text-color); }
+        .hero-content img {
+            max-width: 100%; border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* --- Features Section --- */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary-color);
+            cursor: pointer;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+        .feature-card .icon {
+            font-size: 3.5rem; margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            width: 80px; height: 80px;
+            display: flex; align-items: center; justify-content: center;
+            background-color: var(--light-gray-color);
+            border-radius: 50%;
+        }
+        .feature-card h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-color); }
+
+        /* --- About Section --- */
+        .about-intro { text-align: center; max-width: 900px; margin: 0 auto 4rem; }
+        .about-intro p { font-size: 1.1rem; color: var(--text-color); }
+
+        .new-impact-section { background-color: var(--light-gray-color); }
+        .new-impact-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem; text-align: left;
+        }
+        .new-impact-column {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border-top: 3px solid var(--accent-color);
+        }
+        .new-impact-column h3 {
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.8rem; margin-bottom: 1.8rem;
+            display: inline-block; /* to make border-bottom only under text */
+        }
+        .impact-item {
+            display: flex; gap: 1.2rem; margin-bottom: 1.8rem;
+            align-items: flex-start;
+        }
+        .impact-item .icon {
+            font-size: 2rem; color: var(--primary-color);
+            line-height: 1;
+        }
+        .impact-item h4 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--heading-color); }
+        .impact-item p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* --- Resources Section --- */
+        .resource-category { margin-bottom: 4rem; }
+        .resource-category h3 {
+            font-size: 2rem; margin-bottom: 1.8rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.6rem; display: inline-block;
+        }
+        .resource-row {
+            display: flex; gap: 1.8rem;
+            overflow-x: auto; padding: 0.5rem; padding-bottom: 1.5rem;
+            -webkit-overflow-scrolling: touch; /* For smoother scrolling on iOS */
+        }
+        .resource-row::-webkit-scrollbar { height: 8px; }
+        .resource-row::-webkit-scrollbar-track { background: var(--border-color); border-radius: 4px; }
+        .resource-row::-webkit-scrollbar-thumb { background-color: var(--secondary-color); border-radius: 4px; }
+
+        .resource-card {
+            flex: 0 0 300px; /* Fixed width for cards */
+            background: var(--card-bg);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: flex; flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+        .resource-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .resource-card-content { padding: 1.2rem; flex-grow: 1; }
+        .resource-card h4 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--heading-color); }
+        .resource-card p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 0; }
+        .video-embed { position: relative; width: 100%; padding-top: 56.25%; background-color: #000; }
+        .video-embed iframe {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; border: none;
+        }
+        .book-card-img {
+            width: 100%; height: 180px; object-fit: cover;
+            background-color: var(--light-gray-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .audio-card-content {
+            display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem;
+        }
+        .audio-card-content i { font-size: 2.8rem; color: var(--primary-color); }
+
+
+        /* --- Sessions Page (Redesigned) --- */
+        #sessions {
+            background-color: var(--light-gray-color);
+        }
+        .sessions-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        .sessions-header h2 { margin-bottom: 0; text-align: left; flex-grow: 1; }
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .session-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .session-card-header {
+            background-image: linear-gradient(45deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--white-color);
+            padding: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .session-card-header span {
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+        .session-card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        .session-card-content p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--border-color);
+        }
+        .teacher-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .teacher-details h5 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--heading-color);
+        }
+        .teacher-details span {
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+
+        /* --- Modal Styles --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.visible { opacity: 1; pointer-events: all; }
+        .modal-content {
+            background: var(--card-bg); padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            width: 90%; max-width: 550px;
+            transform: scale(0.95); transition: transform 0.3s ease;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        .modal-overlay.visible .modal-content { transform: scale(1); }
+        .modal-content h3 { margin-bottom: 2rem; text-align: center; }
+        .form-group { margin-bottom: 1.8rem; text-align: left; }
+        .form-group label {
+            display: block; font-weight: 600; margin-bottom: 0.7rem;
+            color: var(--heading-color); font-size: 1rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 0.9rem 1.2rem;
+            border: 1px solid var(--border-color);
+            background: var(--body-bg); color: var(--text-color);
+            border-radius: var(--border-radius-sm); font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+            outline: none;
+        }
+        .modal-content .btn { margin-left: 1rem; }
+        .modal-content .btn.secondary { margin-left: 0; margin-right: 1rem; }
+
+        /* --- Feature Pages General Layout --- */
+        .feature-container {
+            display: grid; grid-template-columns: 1fr; /* Default to single column */
+            gap: 2.5rem; align-items: flex-start;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        @media (min-width: 768px) {
+            .feature-container { grid-template-columns: 1fr 0.8fr; }
+        }
+
+        /* --- UPDATED: Progress Analyzer --- */
+        .progress-analyzer-grid {
+             display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        /* NEW & UPDATED: Role-Based Dashboards & General Dashboard styles */
+        #student-dashboard, #counselor-dashboard, #admin-dashboard {
+            background-color: var(--light-gray-color);
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+        .dashboard-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .dashboard-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--heading-color);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .dashboard-card h3 i {
+            color: var(--primary-color);
+        }
+        .dashboard-card .chart-container {
+            position: relative;
+            height: 250px; /* Fixed height for charts */
+            width: 100%;
+            margin-top: 1rem;
+        }
+        .stat-card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .stat-card {
+            background: var(--light-gray-color);
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+            text-align: center;
+        }
+        .stat-card .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .stat-card .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-top: 0.5rem;
+        }
+        .counselor-calendar, .cases-table, .user-table {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            margin-top: 2rem;
+        }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        .calendar-day { text-align: center; padding: 0.5rem; font-weight: 600; color: var(--heading-color); border-bottom: 2px solid var(--border-color); margin-bottom: 5px; }
+        .calendar-date { text-align: right; padding: 0.5rem; border: 1px solid var(--border-color); min-height: 80px; border-radius: var(--border-radius-sm); }
+        .calendar-appointment { background: var(--primary-color); color: var(--white-color); padding: 0.3rem; margin-top: 0.3rem; border-radius: var(--border-radius-sm); font-size: 0.8rem; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { font-weight: 600; color: var(--heading-color); }
+        .status-badge { padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .status-new { background-color: var(--success-color); color: var(--white-color); }
+        .status-replied { background-color: var(--warning-color); color: var(--white-color); }
+        .status-closed { background-color: var(--gray-color); color: var(--white-color); }
+        .admin-tabs { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--border-color); margin-bottom: 2rem; }
+        .admin-tab { padding: 0.8rem 1.5rem; cursor: pointer; font-weight: 600; color: var(--gray-color); border-bottom: 3px solid transparent; }
+        .admin-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .admin-tab-content { display: none; }
+        .admin-tab-content.active { display: block; }
+
+
+        /* --- Stress Reliever Game --- */
+        #breathing-game {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 3rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        #breathing-circle {
+            width: 200px; height: 200px;
+            background-image: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--white-color); font-size: 1.5rem; font-weight: 600;
+            transition: transform 8s ease-in-out; /* Match breathing cycle */
+            box-shadow: 0 8px 30px rgba(0, 180, 216, 0.5);
+        }
+        #breathing-game.breathing #breathing-circle {
+            transform: scale(1.2); /* Inhale */
+            transition: transform 4s ease-in-out;
+        }
+        #breathing-game:not(.breathing) #breathing-circle {
+             transform: scale(0.9); /* Exhale */
+             transition: transform 7s ease-in-out;
+        }
+
+        /* --- Chatbot (Friendly and Stress Test) --- */
+        .chat-container {
+            max-width: 700px; margin: 2rem auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            background-color: var(--card-bg);
+        }
+        .chat-window {
+            height: 450px; padding: 1.5rem;
+            overflow-y: auto;
+            background-color: var(--light-gray-color);
+            display: flex; flex-direction: column;
+            gap: 1rem;
+        }
+        .chat-input {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+        }
+        .chat-input input {
+            flex: 1; border: none; padding: 1rem 1.5rem;
+            font-size: 1rem; background: var(--card-bg);
+            color: var(--text-color);
+            outline: none;
+        }
+        .chat-input input::placeholder { color: var(--gray-color); }
+        .chat-input button {
+            background: var(--primary-color);
+            color: var(--white-color); border: none;
+            padding: 0 1.5rem; cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color var(--transition-speed);
+        }
+        .chat-input button:hover { background-color: #0066a0; }
+        .chat-input button:disabled {
+            background-color: var(--gray-color);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .message {
+            margin-bottom: 0.8rem; line-height: 1.4;
+            display: flex; max-width: 85%;
+            word-break: break-word;
+        }
+        .message.bot { justify-content: flex-start; }
+        .message.bot .msg-content {
+            background-color: var(--card-bg);
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--border-radius-sm) var(--border-radius-sm) var(--border-radius-sm) 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        .message.user { justify-content: flex-end; margin-left: auto; }
+        .message.user .msg-content {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--border-radius-sm) var(--border-radius-sm) 4px var(--border-radius-sm);
+            box-shadow: 0 2px 8px rgba(0, 119, 182, 0.2);
+        }
+        .message.error .msg-content {
+            background-color: #ffe4e6;
+            color: var(--danger-color);
+            border-color: #f7cacd;
+        }
+        .result-display {
+            text-align: center; padding: 2rem;
+            border: 2px dashed var(--success-color);
+            border-radius: var(--border-radius-md);
+            background: var(--light-gray-color);
+            margin-top: 1.5rem;
+            color: var(--heading-color);
+        }
+        .result-display h3 { color: var(--heading-color); margin-bottom: 0.8rem; }
+        #stress-test-restart-btn { display: none; margin: 2rem auto 0; }
+
+        /* --- Cultural & Spiritual Corner --- */
+        .cultural-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+        .cultural-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        .cultural-card h3 {
+            font-size: 1.6rem; margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.6rem; display: inline-block;
+        }
+        #festival-list { list-style: none; padding: 0; }
+        #festival-list li { margin-bottom: 0.8rem; font-size: 1rem; color: var(--text-color); }
+        #festival-list li strong { color: var(--heading-color); }
+        #quote-of-the-day blockquote {
+            font-size: 1.3rem; font-style: italic;
+            color: var(--primary-color);
+            margin-bottom: 1rem; line-height: 1.6;
+        }
+        #quote-of-the-day cite {
+            display: block; text-align: right;
+            font-size: 1rem; color: var(--gray-color);
+        }
+
+        /* --- Connect with a Counselor --- */
+        .counselor-form {
+            max-width: 700px; margin: 2rem auto;
+            background: var(--card-bg); padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        #counselor-confirmation {
+            color: var(--success-color); margin-top: 1.5rem;
+            font-weight: 600; text-align: center;
+        }
+
+        /* --- Community Express Spaces (UPDATED) --- */
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .feed-header h2 {
+            margin: 0;
+            text-align: left;
+        }
+        .post {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem; margin-bottom: 1.5rem;
+        }
+        .post:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .post-header {
+            font-weight: 700; color: var(--heading-color);
+            margin-bottom: 0.5rem; font-size: 1.1rem;
+        }
+        .post p { font-size: 0.95rem; line-height: 1.5; color: var(--text-color); margin-bottom: 1rem; }
+        .post-actions { display: flex; align-items: center; gap: 1.5rem; }
+        .action-btn {
+            display: flex; align-items: center; gap: 0.4rem;
+            color: var(--gray-color); cursor: pointer;
+            transition: color 0.2s ease; font-size: 0.9rem;
+            background: none; border: none; padding: 0;
+        }
+        .action-btn:hover { color: var(--primary-color); }
+        .action-btn.liked i { color: var(--danger-color); }
+        .comments-section {
+            margin-top: 1.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--border-color);
+        }
+        .comment {
+            font-size: 0.9rem;
+            background: var(--light-gray-color);
+            padding: 0.8rem 1rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 0.8rem;
+        }
+        .comment strong {
+            color: var(--heading-color);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .comment-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .comment-form input {
+            flex-grow: 1;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            background-color: var(--body-bg);
+            font-size: 0.9rem;
+        }
+        .comment-form button {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            background-image: none;
+            background-color: var(--primary-color);
+        }
+
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 1024px) {
+            .main-nav { display: none; } /* Hide main nav links */
+            .header-actions { display: none; } /* Hide actions */
+            .hamburger-menu { display: block; } /* Show hamburger */
+
+            .mobile-nav-container {
+                display: block;
+                position: fixed;
+                top: 0;
+                right: -100%; /* Start off-screen */
+                width: 300px;
+                height: 100vh;
+                background-color: var(--card-bg);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                z-index: 1002;
+                transition: right 0.4s ease-in-out;
+                padding: 6rem 2rem 2rem;
+                overflow-y: auto;
+            }
+            .mobile-nav-container.open {
+                right: 0;
+            }
+            .mobile-nav-container .main-nav,
+            .mobile-nav-container .header-actions {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .mobile-nav-container .main-nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                gap: 0.5rem;
+            }
+            .mobile-nav-container .main-nav ul li {
+                width: 100%;
+            }
+            .mobile-nav-container .main-nav a {
+                padding: 0.8rem 0;
+                font-size: 1.2rem;
+                width: 100%;
+            }
+            .mobile-nav-container .header-actions {
+                width: 100%;
+                margin-top: 2rem;
+                padding-top: 2rem;
+                border-top: 1px solid var(--border-color);
+            }
+            .mobile-nav-container .search-box input {
+                width: 100%;
+            }
+            .mobile-nav-container .search-box input:focus {
+                width: 100%;
+            }
+            
+            .hero-content { gap: 2.5rem; }
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .new-impact-grid { grid-template-columns: repeat(2, 1fr); }
+            .feature-container { grid-template-columns: 1fr; }
+            .feature-container { padding: 2rem; }
+            
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; } h2 { font-size: 2.2rem; }
+            section { padding: 3rem 0; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-content .hero-text { max-width: 100%; }
+            .hero-content img { display: none; } /* Hide image on smaller screens */
+            .features-grid { grid-template-columns: 1fr; }
+            .new-impact-grid { grid-template-columns: 1fr; }
+            .resource-row { flex-wrap: nowrap; overflow-x: auto; }
+            .resource-card { flex: 0 0 260px; }
+            .cultural-grid { grid-template-columns: 1fr; }
+            .chat-window { height: 350px; padding: 1rem; }
+            .message { max-width: 95%; }
+            .auth-container { padding: 2rem; }
+            .auth-container h2 { font-size: 1.6rem; margin-bottom: 2rem; }
+            .input-group input { padding: 0.8rem 0.8rem 0.8rem 45px; }
+            .input-group i { left: 15px; font-size: 1rem; }
+            .sessions-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; } h2 { font-size: 1.8rem; margin-bottom: 2rem; }
+            .container { padding: 0 1rem; }
+            .header .logo { font-size: 1.5rem; }
+            .btn { padding: 0.8rem 1.5rem; font-size: 0.9rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; }
+            .feature-card { padding: 1.8rem; }
+            .feature-card .icon { font-size: 3rem; width: 70px; height: 70px; }
+            .new-impact-column { padding: 1.8rem; }
+            .resource-category h3 { font-size: 1.7rem; }
+            .resource-card { flex: 0 0 90%; }
+            .chat-input input { padding: 0.8rem 1rem; }
+            .chat-input button { padding: 0 1rem; font-size: 1rem; }
+            .counselor-form { padding: 1.8rem; }
+            .feed-container { padding: 1.8rem; }
+            .mobile-nav-container { width: 280px; }
+            .sessions-header { flex-direction: column; text-align: center; }
+            .sessions-header h2 { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- COMPLETE SCRIPT ---
+            const translations = {
+                en: {
+                    navHome: "Home", navAbout: "About Us", navResources: "Resources", navSessions: "Sessions", navStressTest: "Stress Test", featureAiTitle: "Progress Analyzer",
+                    navCounselorDashboard: "Dashboard", navCounselorCases: "Student Cases", navCounselorSessions: "Manage Sessions",
+                    navAdminDashboard: "Dashboard", navAdminUsers: "User Management", navAdminAnalytics: "Analytics",
+                    aboutTitle: "Our Mission", aboutMissionText: "Our mission is to create a supportive and accessible digital ecosystem that proactively addresses the mental health needs of every student. We believe that by providing the right tools at the right time, we can shift the narrative from struggle to strength, empowering students to thrive both academically and personally.",
+                    loginTitle: "Welcome Back", usernamePlaceholder: "Username", passwordPlaceholder: "Password", confirmPasswordPlaceholder: "Confirm Password", emailPlaceholder: "Email",
+                    loginBtn: "Login", signupPrompt: "Don't have an account? ", signupLink: "Sign Up",
+                    signupTitle: "Create Account", signupBtn: "Sign Up", loginPrompt: "Already have an account? ", loginLink: "Login",
+                    resourcesTitle: "Resource Hub", resourcesSubtitle: "Find articles, exercises, and tools to help you on your wellness journey.",
+                    videosTitle: "Relaxing Videos", audioTitle: "Guided Audio", booksTitle: "Helpful Books", religiousBooksTitle: "Spiritual & Religious Books",
+                    video1Title: "10-Min Meditation for Students", video1Desc: "A quick, guided meditation to clear your mind before an exam.",
+                    video2Title: "Deep Focus Music", video2Desc: "Ambient music to help you concentrate while studying.",
+                    audio1Title: "Calm Ocean Sounds", audio1Desc: "Listen to soothing waves to reduce anxiety.",
+                    audio2Title: "Mindful Breathing Exercise", audio2Desc: "A 5-minute guided audio to regulate your stress.",
+                    book1Title: "Atomic Habits", book1Author: "James Clear", book2Title: "The Power of Habit", book2Author: "Charles Duhigg",
+                    religiousBook1Title: "The Bhagavad Gita", religiousBook1Author: "Timeless Wisdom", religiousBook2Title: "The Dhammapada", religiousBook2Author: "The Buddha's Path of Wisdom",
+                    monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                    dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    heroTitle: "A New Era of Student Wellbeing, Built for You.", heroSubtitle: "Mann Mitra is a proactive companion for your mental wellness journey with tools that are engaging, safe, and culturally resonant.", heroCtaButton: "Take the Stress Test",
+                    featuresTitle: "Our Core Features", featureGamifyTitle: "Stress Reliever Game", featurePeerTitle: "Your AI Bestfriend", featureCultureTitle: "Cultural & Spiritual Corner", featureSafetyTitle: "Connect with a Counselor", featureExpressTitle: "Community Express Spaces",
+                    impactTitle: "Our Mission & Impact",
+                    impactStudentsTitle: "Impact on Students", impactStudents1Title: "Immediate, Stigma-Free Support, Anytime", impactStudents1Text: "Providing 24/7 anonymous access dismantles the biggest barriers to seeking help.", impactStudents2Title: "From Confusion to Clarity", impactStudents2Text: "A single, clear digital front door that intelligently guides students to the right level of care.", impactStudents3Title: "Empowering Self-Awareness", impactStudents3Text: "A student dashboard to see mental health patterns, turning vague feelings into actionable insight.",
+                    impactCounselorsTitle: "Impact on Counselors", impactCounselors1Title: "From Overwhelmed to Optimized", impactCounselors1Text: "Automating administrative tasks to reduce burnout and focus time on students who need it most.", impactCounselors2Title: "Enabling Proactive, Targeted Care", impactCounselors2Text: "Pre-assessment data allows counselors to prepare for sessions and tailor their approach effectively.", impactCounselors3Title: "Data-Informed Prevention", impactCounselors3Text: "Anonymized analytics help identify campus-wide trends to design proactive workshops.",
+                    impactInstitutionTitle: "Impact on the Institution", impactInstitution1Title: "From Reactive to Proactive Strategy", impactInstitution1Text: "A real-time, anonymized view of student wellbeing to make data-driven decisions.", impactInstitution2Title: "Boosting Student Success & Retention", impactInstitution2Text: "A powerful tool to increase retention rates and improve academic outcomes.", impactInstitution3Title: "Building a Culture of Care & Safety", impactInstitution3Text: "A documented, secure, and compliant support framework that mitigates risk.",
+                    pageAiTitle: "Progress Analyzer", pageAiSubtitle: "A holistic view of your academic and wellness journey.", pageAiInsightText: "Your performance shows a dip in Semester 3, which correlates with a reported increase in stress. This is a common pattern. Focusing on stress-management resources during this period could be beneficial. Your engagement with wellness activities also increased in Semester 4, which aligns with your academic recovery. Keep up the great work!",
+                    pageGamifyTitle: "Stress Reliever Game: Calm Breathing", pageGamifySubtitle: "Feeling overwhelmed? Take a moment to sync your breath with our guided animation. Just a few minutes can make a big difference.", breathingStart: "Start", breathingStartBtn: "Begin Exercise", breathingStopBtn: "Stop Exercise", breathingIn: "Breathe In", breathingHold: "Hold", breathingOut: "Breathe Out",
+                    pagePeerTitle: "Your AI Bestfriend", pagePeerSubtitle: "Sometimes you just need someone to talk to. Our friendly AI chatbot is here to listen without judgment, 24/7. What's on your mind?", friendlyPlaceholder: "Type a message...", friendlyGreeting: "Hey there! Feel free to talk about anything on your mind.",
+                    pageCultureTitle: "Cultural & Spiritual Corner", pageCultureSubtitle: "Connect with your roots and find daily motivation. Here are some upcoming festivals and a quote to inspire you today.", pageCultureFestivalsTitle: "Upcoming Festivals (Bhopal)", pageCultureQuoteTitle: "Quote of the Day",
+                    pageSafetyTitle: "Connect with a Counselor", pageSafetySubtitle: "Your well-being is our priority. Share your concerns with a professional campus counselor. Your submission is confidential and secure.", counselorSubjectPlaceholder: "Subject (e.g., Academic Stress)", counselorMessagePlaceholder: "Share your thoughts here... Your identity will remain anonymous.", counselorSendBtn: "Send Securely", counselorConfirmation: "Your message has been sent. A counselor will be notified.",
+                    pageExpressTitle: "Community Express Spaces", pageExpressSubtitle: "Share your thoughts, ideas, and stories with an anonymous community of students from around the world. You are not alone.", createPostBtn: "Share a Thought",
+                    pageSessionsTitle: "Wellness Sessions", addSessionBtn: "Add Session", pageSessionsSubtitle: "Upcoming sessions curated for your well-being.",
+                    pageChatbotTitle: "AI Stress Assessment", pageChatbotSubtitle: "Answer the questions to get a confidential assessment of your stress level.", stressPlaceholder: "Type your answer...", startAgainBtn: "Start Again",
+                    addSessionModalTitle: "Add a New Session", sessionTitleLabel: "Session Title", sessionDateLabel: "Date", cancelBtn: "Cancel", saveBtn: "Save Session",
+                    sessionTeacherNameLabel: "Teacher Name", sessionTeacherDetailsLabel: "Teacher Details", sessionTeacherPhotoLabel: "Teacher Photo URL",
+                    selectRoleTitle: "Select Your Role", roleStudent: "Student", roleCounselor: "Counselor", roleAdmin: "Administrator",
+                    searchPlaceholder: "Search...",
+                    dashboardLink: "Dashboard", settingsLink: "Settings", logoutLink: "Logout",
+                    dashboardTitle: "Your Dashboard", dashboardSubtitle: "Track your academic progress, stress levels, and engagement with wellness activities.",
+                    settingsPageTitle: "Settings", settingsPageSubtitle: "Manage your profile, preferences, and privacy settings.",
+                    settingsUsername: "Username", settingsEmail: "Email", settingsTheme: "Theme", themeLight: "Light", themeDark: "Dark", settingsLanguage: "Language", langEnglish: "English", langHindi: "Hindi", saveSettings: "Save Settings", settingsSaved: "Settings saved successfully!",
+                    notificationNewReply: "New reply on your post in Community Express Spaces.", notificationCounselorMsg: "New message from your counselor, Ms. Priya Singh.", notificationSessionReminder: "Reminder: 'Exam Stress Workshop' session tomorrow at 10 AM.",
+                    notificationHeader: "Notifications",
+                    createPostModalTitle: "Share Your Thoughts", postContentLabel: "Your anonymous message:", postContentPlaceholder: "What's on your mind...", postBtn: "Post",
+                    counselorDashboardTitle: "Counselor Dashboard", counselorDashboardSubtitle: "Manage your appointments and access student wellness insights.",
+                    adminDashboardTitle: "Administrator Dashboard", adminDashboardSubtitle: "Oversee platform usage and manage users.",
+                },
+                hi: {
+                    navHome: "होम", navAbout: "हमारे बारे में", navResources: "संसाधन", navSessions: "सत्र", navStressTest: "तनाव परीक्षण", featureAiTitle: "प्रगति विश्लेषक",
+                    navCounselorDashboard: "डैशबोर्ड", navCounselorCases: "छात्र मामले", navCounselorSessions: "सत्र प्रबंधित करें",
+                    navAdminDashboard: "डैशबोर्ड", navAdminUsers: "उपयोगकर्ता प्रबंधन", navAdminAnalytics: "एनालिटिक्स",
+                    aboutTitle: "हमारा मिशन", aboutMissionText: "हमारा मिशन एक सहायक और सुलभ डिजिटल पारिस्थितिकी तंत्र बनाना है जो हर छात्र की मानसिक स्वास्थ्य आवश्यकताओं को सक्रिय रूप से संबोधित करता है। हमारा मानना है कि सही समय पर सही उपकरण प्रदान करके, हम संघर्ष से ताकत की ओर कहानी को बदल सकते हैं, छात्रों को अकादमिक और व्यक्तिगत रूप से दोनों में सफल होने के लिए सशक्त बना सकते हैं।",
+                    loginTitle: "वापसी पर स्वागत है", usernamePlaceholder: "उपयोगकर्ता नाम", passwordPlaceholder: "पासवर्ड", confirmPasswordPlaceholder: "पासवर्ड की पुष्टि करें", emailPlaceholder: "ईमेल",
+                    loginBtn: "लॉग इन करें", signupPrompt: "खाता नहीं है? ", signupLink: "साइन अप करें",
+                    signupTitle: "खाता बनाएं", signupBtn: "साइन अप करें", loginPrompt: "पहले से ही एक खाता है? ", loginLink: "लॉग इन करें",
+                    resourcesTitle: "संसाधन केंद्र", resourcesSubtitle: "अपनी कल्याण यात्रा में मदद करने के लिए लेख, व्यायाम और उपकरण खोजें।",
+                    videosTitle: "मनोरंजक वीडियो", audioTitle: "निर्देशित ऑडियो", booksTitle: "सहायक पुस्तकें", religiousBooksTitle: "आध्यात्मिक और धार्मिक पुस्तकें",
+                    video1Title: "छात्रों के लिए 10 मिनट का ध्यान", video1Desc: "परीक्षा से पहले अपने दिमाग को शांत करने के लिए एक त्वरित, निर्देशित ध्यान।",
+                    video2Title: "गहन फोकस संगीत", video2Desc: "पढ़ाई के दौरान ध्यान केंद्रित करने में आपकी मदद करने के लिए परिवेश संगीत।",
+                    audio1Title: "शांत महासागर की ध्वनियाँ", audio1Desc: "चिंता कम करने के लिए सुखदायक लहरें सुनें।",
+                    audio2Title: "सचेत श्वास व्यायाम", audio2Desc: "आपके तनाव को नियंत्रित करने के लिए 5 मिनट का निर्देशित ऑडियो।",
+                    book1Title: "एटॉमिक हैबिट्स", book1Author: "जेम्स क्लियर", book2Title: " आदत की शक्ति", book2Author: "चार्ल्स डुहिग",
+                    religiousBook1Title: "श्रीमद्भगवद्गीता", religiousBook1Author: "कालातीत ज्ञान", religiousBook2Title: "धम्मपद", religiousBook2Author: "बुद्ध का ज्ञान का मार्ग",
+                    monthNames: ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+                    dayNames: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+                    heroTitle: "छात्र कल्याण का एक नया युग, आपके लिए निर्मित।", heroSubtitle: "मन मित्र आपकी मानसिक कल्याण यात्रा के लिए एक सक्रिय साथी है, जिसमें ऐसे उपकरण हैं जो आकर्षक, सुरक्षित और सांस्कृतिक रूप से प्रतिध्वनित हैं।", heroCtaButton: "तनाव परीक्षण लें",
+                    featuresTitle: "हमारी मुख्य विशेषताएं", featureGamifyTitle: "तनाव मुक्ति खेल", featurePeerTitle: "आपका AI सबसे अच्छा दोस्त", featureCultureTitle: "सांस्कृतिक और आध्यात्मिक कोना", featureSafetyTitle: "एक परामर्शदाता से जुड़ें", featureExpressTitle: "सामुदायिक एक्सप्रेस स्थान",
+                    impactTitle: "हमारा मिशन और प्रभाव",
+                    impactStudentsTitle: "छात्रों पर प्रभाव", impactStudents1Title: "तत्काल, कलंक-मुक्त सहायता, कभी भी", impactStudents1Text: "24/7 गुमनाम पहुंच प्रदान करना मदद मांगने में सबसे बड़ी बाधाओं को दूर करता है।", impactStudents2Title: "भ्रम से स्पष्टता तक", impactStudents2Text: "एकल, स्पष्ट डिजिटल फ्रंट डोर जो छात्रों को देखभाल के सही स्तर तक बुद्धिमानी से मार्गदर्शन करता है।", impactStudents3Title: "आत्म-जागरूकता को सशक्त बनाना", impactStudents3Text: "मानसिक स्वास्थ्य पैटर्न देखने के लिए एक छात्र डैशबोर्ड, अस्पष्ट भावनाओं को कार्रवाई योग्य अंतर्दृष्टि में बदलना।",
+                    impactCounselorsTitle: "परामर्शदाताओं पर प्रभाव", impactCounselors1Title: "अभिभूत से अनुकूलित तक", impactCounselors1Text: "बर्नआउट को कम करने और सबसे अधिक जरूरत वाले छात्रों पर समय केंद्रित करने के लिए प्रशासनिक कार्यों को स्वचालित करना।", impactCounselors2Title: "सक्रिय, लक्षित देखभाल को सक्षम करना", impactCounselors2Text: "पूर्व-मूल्यांकन डेटा परामर्शदाताओं को सत्रों के लिए तैयार करने और उनके दृष्टिकोण को प्रभावी ढंग से अनुकूलित करने की अनुमति देता है।", impactCounselors3Title: "डेटा-सूचित रोकथाम", impactCounselors3Text: "गुमनाम विश्लेषण परिसर-व्यापी रुझानों की पहचान करने और सक्रिय कार्यशालाओं को डिजाइन करने में मदद करता है।",
+                    impactInstitutionTitle: "संस्थान पर प्रभाव", impactInstitution1Title: "प्रतिक्रियाशील से सक्रिय रणनीति तक", impactInstitution1Text: "डेटा-संचालित निर्णय लेने के लिए छात्र कल्याण का एक वास्तविक समय, गुमनाम दृश्य।", impactInstitution2Title: "छात्र सफलता और प्रतिधारण को बढ़ावा देना", impactInstitution2Text: "प्रतिधारण दरों को बढ़ाने और शैक्षणिक परिणामों में सुधार करने के लिए एक शक्तिशाली उपकरण।", impactInstitution3Title: "देखभाल और सुरक्षा की संस्कृति का निर्माण", impactInstitution3Text: "एक प्रलेखित, सुरक्षित और अनुपालन सहायता ढांचा जो जोखिम को कम करता है।",
+                    pageAiTitle: "प्रगति विश्लेषक", pageAiSubtitle: "आपकी शैक्षणिक और कल्याण यात्रा का एक समग्र दृष्टिकोण।", pageAiInsightText: "आपके प्रदर्शन में सेमेस्टर 3 में गिरावट दिखती है, जो तनाव में वृद्धि के साथ मेल खाती है। यह एक सामान्य पैटर्न है। इस अवधि के दौरान तनाव-प्रबंधन संसाधनों पर ध्यान केंद्रित करना फायदेमंद हो सकता है। सेमेस्टर 4 में आपकी कल्याण गतिविधियों में भागीदारी भी बढ़ी, जो आपके अकादमिक सुधार के अनुरूप है। बहुत बढ़िया काम करते रहें!",
+                    pageGamifyTitle: "तनाव मुक्ति खेल: शांत श्वास", pageGamifySubtitle: "अभिभूत महसूस कर रहे हैं? हमारे निर्देशित एनीमेशन के साथ अपनी सांस को सिंक करने के लिए एक पल निकालें। कुछ ही मिनटों में एक बड़ा अंतर आ सकता है।", breathingStart: "शुरू करें", breathingStartBtn: "अभ्यास शुरू करें", breathingStopBtn: "अभ्यास रोकें", breathingIn: "अंदर साँस लें", breathingHold: "रोकें", breathingOut: "बाहर साँस लें",
+                    pagePeerTitle: "आपका AI सबसे अच्छा दोस्त", pagePeerSubtitle: "कभी-कभी आपको बस किसी से बात करने की जरूरत होती है। हमारा दोस्ताना AI चैटबॉट बिना किसी निर्णय के, 24/7 सुनने के लिए यहां है। आपके मन में क्या है?", friendlyPlaceholder: "एक संदेश टाइप करें...", friendlyGreeting: "नमस्ते! अपने मन की किसी भी बात के बारे में बात करने के लिए स्वतंत्र महसूस करें।",
+                    pageCultureTitle: "सांस्कृतिक और आध्यात्मिक कोना", pageCultureSubtitle: "अपनी जड़ों से जुड़ें और दैनिक प्रेरणा पाएं। यहां कुछ आगामी त्योहार और आपको आज प्रेरित करने के लिए एक उद्धरण दिया गया है।", pageCultureFestivalsTitle: "आगामी त्योहार (भोपाल)", pageCultureQuoteTitle: "आज का उद्धरण",
+                    pageSafetyTitle: "एक परामर्शदाता से जुड़ें", pageSafetySubtitle: "आपका कल्याण हमारी प्राथमिकता है। एक पेशेवर परिसर परामर्शदाता के साथ अपनी चिंताओं को साझा करें। आपकी जमावट गोपनीय और सुरक्षित है।", counselorSubjectPlaceholder: "विषय (उदा. शैक्षणिक तनाव)", counselorMessagePlaceholder: "अपने विचार यहां साझा करें... आपकी पहचान गुमनाम रहेगी।", counselorSendBtn: "सुरक्षित रूप से भेजें", counselorConfirmation: "आपका संदेश भेज दिया गया है। एक परामर्शदाता को सूचित किया जाएगा।",
+                    pageExpressTitle: "सामुदायिक एक्सप्रेस स्थान", pageExpressSubtitle: "दुनिया भर के छात्रों के एक गुमनाम समुदाय के साथ अपने विचार, विचार और कहानियां साझा करें। आप अकेले नहीं हैं।", createPostBtn: "एक विचार साझा करें",
+                    pageSessionsTitle: "कल्याण सत्र", addSessionBtn: "सत्र जोड़ें", pageSessionsSubtitle: "आगामी सत्र आपके कल्याण के लिए क्यूरेट किए गए हैं।",
+                    pageChatbotTitle: "AI तनाव मूल्यांकन", pageChatbotSubtitle: "अपने तनाव के स्तर का गोपनीय मूल्यांकन प्राप्त करने के लिए प्रश्नों का उत्तर दें।", stressPlaceholder: "अपना उत्तर टाइप करें...", startAgainBtn: "पुनः प्रारंभ करें",
+                    addSessionModalTitle: "एक नया सत्र जोड़ें", sessionTitleLabel: "सत्र का शीर्षक", sessionDateLabel: "दिनांक", cancelBtn: "रद्द करें", saveBtn: "सत्र सहेजें",
+                    sessionTeacherNameLabel: "शिक्षक का नाम", sessionTeacherDetailsLabel: "शिक्षक का विवरण", sessionTeacherPhotoLabel: "शिक्षक फोटो यूआरएल",
+                    selectRoleTitle: "अपनी भूमिका चुनें", roleStudent: "छात्र", roleCounselor: "परामर्शदाता", roleAdmin: "प्रशासक",
+                    searchPlaceholder: "खोजें...",
+                    dashboardLink: "डैशबोर्ड", settingsLink: "सेटिंग्स", logoutLink: "लॉग आउट",
+                    dashboardTitle: "आपका डैशबोर्ड", dashboardSubtitle: "अपनी शैक्षणिक प्रगति, तनाव के स्तर और कल्याण गतिविधियों के साथ जुड़ाव को ट्रैक करें।",
+                    settingsPageTitle: "सेटिंग्स", settingsPageSubtitle: "अपनी प्रोफ़ाइल, प्राथमिकताएं और गोपनीयता सेटिंग्स प्रबंधित करें।",
+                    settingsUsername: "उपयोगकर्ता नाम", settingsEmail: "ईमेल", settingsTheme: "थीम", themeLight: "प्रकाश", themeDark: "अंधेरा", settingsLanguage: "भाषा", langEnglish: "अंग्रेजी", langHindi: "हिंदी", saveSettings: "सेटिंग्स सहेजें", settingsSaved: "सेटिंग्स सफलतापूर्वक सहेजी गईं!",
+                    notificationNewReply: "सामुदायिक एक्सप्रेस स्पेस में आपकी पोस्ट पर नई प्रतिक्रिया।", notificationCounselorMsg: "आपकी परामर्शदाता, सुश्री प्रिया सिंह का नया संदेश।", notificationSessionReminder: "अनुस्मारक: 'परीक्षा तनाव कार्यशाला' सत्र कल सुबह 10 बजे।",
+                    notificationHeader: "सूचनाएं",
+                    createPostModalTitle: "अपने विचार साझा करें", postContentLabel: "आपका अनाम संदेश:", postContentPlaceholder: "आपके मन में क्या है...", postBtn: "पोस्ट करें",
+                    counselorDashboardTitle: "परामर्शदाता डैशबोर्ड", counselorDashboardSubtitle: "अपनी नियुक्तियों का प्रबंधन करें और छात्र कल्याण अंतर्दृष्टि तक पहुँचें।",
+                    adminDashboardTitle: "प्रशासक डैशबोर्ड", adminDashboardSubtitle: "प्लेटफ़ॉर्म उपयोग की निगरानी करें और उपयोगकर्ताओं का प्रबंधन करें।",
+                }
+            };
+            const getPrimaryRgb = () => {
+                const hex = getComputedStyle(document.documentElement).getPropertyValue('--card-bg').trim();
+                let r = 0, g = 0, b = 0;
+                if (hex.length === 7) { r = parseInt(hex.substring(1, 3), 16); g = parseInt(hex.substring(3, 5), 16); b = parseInt(hex.substring(5, 7), 16); } 
+                else if (hex.length === 4) { r = parseInt(hex[1] + hex[1], 16); g = parseInt(hex[2] + hex[2], 16); b = parseInt(hex[3] + hex[3], 16); }
+                return `${r}, ${g}, ${b}`;
+            };
+            let currentTheme = localStorage.getItem('theme') || 'light';
+            let currentLang = localStorage.getItem('language') || 'en';
+            let chartInstances = {};
+            let breathingInterval = null;
+
+            // --- TEMPLATE INJECTION ---
+            const injectHTML = () => {
+                document.body.innerHTML = `
+                    <div id="preloader"><div class="spinner"></div></div>
+
+                    <div id="login-page" class="auth-page">
+                        <div class="auth-container">
+                            <div class="auth-logo">
+                                <img src="https://placehold.co/45x45/0077B6/FFFFFF?text=MM" alt="Mann Mitra Logo Icon">
+                                <span>Mann Mitra</span>
+                            </div>
+                            <div class="role-selection" id="role-selection">
+                                <h2 data-translate="selectRoleTitle">Select Your Role</h2>
+                                <button data-role="student" data-translate="roleStudent">Student</button>
+                                <button data-role="counselor" data-translate="roleCounselor">Counselor</button>
+                                <button data-role="admin" data-translate="roleAdmin">Administrator</button>
+                            </div>
+                            <div id="auth-forms" class="auth-forms">
+                                <form id="login-form">
+                                    <h2 data-translate="loginTitle">Welcome Back</h2>
+                                    <div class="input-group"> <i class="fas fa-user"></i> <input type="text" id="login-username" data-translate-placeholder="usernamePlaceholder" placeholder="Username" required> </div>
+                                    <div class="input-group"> <i class="fas fa-lock"></i> <input type="password" id="login-password" data-translate-placeholder="passwordPlaceholder" placeholder="Password" required> </div>
+                                    <p class="error-message" id="login-error-message">&nbsp;</p>
+                                    <button type="submit" class="btn" data-translate="loginBtn">Login</button>
+                                    <p class="form-switch-link"> <span data-translate="signupPrompt">Don't have an account? </span> <a id="show-signup" data-translate="signupLink">Sign Up</a> </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="signup-page" class="auth-page hidden">
+                        <div class="auth-container">
+                            <div class="auth-logo">
+                                <img src="https://placehold.co/45x45/0077B6/FFFFFF?text=MM" alt="Mann Mitra Logo Icon">
+                                <span>Mann Mitra</span>
+                            </div>
+                            <div class="role-selection" id="signup-role-selection">
+                                <h2 data-translate="selectRoleTitle">Select Your Role</h2>
+                                <button data-role="student" data-translate="roleStudent">Student</button>
+                                <button data-role="counselor" data-translate="roleCounselor">Counselor</button>
+                                <button data-role="admin" data-translate="roleAdmin">Administrator</button>
+                            </div>
+                            <div id="signup-auth-forms" class="auth-forms">
+                                <form id="signup-form">
+                                    <h2 data-translate="signupTitle">Create Account</h2>
+                                    <div class="input-group"> <i class="fas fa-user"></i> <input type="text" id="signup-username" data-translate-placeholder="usernamePlaceholder" placeholder="Username" required> </div>
+                                    <div class="input-group"> <i class="fas fa-envelope"></i> <input type="email" id="signup-email" data-translate-placeholder="emailPlaceholder" placeholder="Email" required> </div>
+                                    <div class="input-group"> <i class="fas fa-lock"></i> <input type="password" id="signup-password" data-translate-placeholder="passwordPlaceholder" placeholder="Password" required> </div>
+                                    <div class="input-group"> <i class="fas fa-lock"></i> <input type="password" id="signup-confirm-password" data-translate-placeholder="confirmPasswordPlaceholder" placeholder="Confirm Password" required> </div>
+                                    <p class="error-message" id="signup-error-message">&nbsp;</p>
+                                    <button type="submit" class="btn" data-translate="signupBtn">Sign Up</button>
+                                    <p class="form-switch-link"> <span data-translate="loginPrompt">Already have an account? </span> <a id="show-login" data-translate="loginLink">Login</a> </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="app-wrapper" class="hidden">
+                        <header class="header">
+                            <div class="container">
+                                <a class="logo" data-page="home">Mann Mitra</a>
+                                <nav class="main-nav" id="main-nav"></nav>
+                                <div class="header-actions">
+                                    <div class="search-box"> <i class="fas fa-search"></i> <input type="text" id="header-search-input" data-translate-placeholder="searchPlaceholder" placeholder="Search..."> </div>
+                                    <div class="notification-icon-container">
+                                        <button id="notification-btn" aria-label="Notifications"> <i class="fas fa-bell"></i> <span class="notification-count" id="notification-count">3</span> </button>
+                                        <div class="notification-dropdown" id="notification-dropdown">
+                                            <h4 data-translate="notificationHeader">Notifications</h4>
+                                            <div id="notification-list"></div>
+                                        </div>
+                                    </div>
+                                    <div class="profile-dropdown-container">
+                                        <div class="profile-pic" id="profile-pic-btn"> <img src="https://i.ibb.co/CBy126w/student-profile-pic.png" alt="Student Profile Picture"> </div>
+                                        <div class="profile-dropdown" id="profile-dropdown">
+                                            <a href="#" data-page="student-dashboard"><i class="fas fa-chart-line"></i> <span data-translate="dashboardLink">Dashboard</span></a>
+                                            <a href="#" data-page="settings"><i class="fas fa-cog"></i> <span data-translate="settingsLink">Settings</span></a>
+                                            <hr>
+                                            <div class="profile-dropdown-settings">
+                                                <div class="lang-switcher"> <button class="lang-btn active" data-lang="en">EN</button>| <button class="lang-btn" data-lang="hi">HI</button> </div>
+                                                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+                                            </div>
+                                            <hr>
+                                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> <span data-translate="logoutLink">Logout</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="hamburger-menu" id="hamburger-menu"> <i class="fas fa-bars"></i> </button>
+                            </div>
+                        </header>
+                        <div class="mobile-nav-container" id="mobile-nav-container"></div>
+                        <main>
+                            <div id="home" class="page"> <section id="hero"> <div class="container"> <div class="hero-content"> <div class="hero-text"> <h1 data-translate="heroTitle">A New Era of Student Wellbeing, Built for You.</h1> <p data-translate="heroSubtitle">Mann Mitra is a proactive companion for your mental wellness journey with tools that are engaging, safe, and culturally resonant.</p> <button class="btn" data-page="chatbot" data-translate="heroCtaButton">Take the Stress Test</button> </div> <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop" alt="Students studying together"> </div> </div> </section> <section> <div class="container"> <h2 data-translate="featuresTitle">Our Core Features</h2> <div class="features-grid"> <div class="feature-card" data-page="feature-ai"> <div class="icon"><i class="fas fa-chart-line"></i></div> <h3 data-translate="featureAiTitle">Progress Analyzer</h3> </div> <div class="feature-card" data-page="feature-gamify"> <div class="icon"><i class="fas fa-gamepad"></i></div> <h3 data-translate="featureGamifyTitle">Stress Reliever Game</h3> </div> <div class="feature-card" data-page="feature-peer"> <div class="icon"><i class="fas fa-user-friends"></i></div> <h3 data-translate="featurePeerTitle">Your AI Bestfriend</h3> </div> <div class="feature-card" data-page="feature-culture"> <div class="icon"><i class="fas fa-om"></i></div> <h3 data-translate="featureCultureTitle">Cultural & Spiritual Corner</h3> </div> <div class="feature-card" data-page="feature-safety"> <div class="icon"><i class="fas fa-shield-heart"></i></div> <h3 data-translate="featureSafetyTitle">Connect with a Counselor</h3> </div> <div class="feature-card" data-page="feature-express"> <div class="icon"><i class="fas fa-globe-asia"></i></div> <h3 data-translate="featureExpressTitle">Community Express Spaces</h3> </div> </div> </div> </section> </div>
+                            <div id="about" class="page"> <section class="about-intro"> <div class="container"> <h2 data-translate="aboutTitle">Our Mission</h2> <p data-translate="aboutMissionText">Our mission is to create a supportive and accessible digital ecosystem that proactively addresses the mental health needs of every student. We believe that by providing the right tools at the right time, we can shift the narrative from struggle to strength, empowering students to thrive both academically and personally.</p> </div> </section> <section class="new-impact-section"> <div class="container"> <h2 data-translate="impactTitle">Our Mission & Impact</h2> <div class="new-impact-grid"> <div class="new-impact-column"> <h3 data-translate="impactStudentsTitle">Impact on Students</h3> <div class="impact-item"> <div class="icon">🤝</div> <div> <h4 data-translate="impactStudents1Title">Immediate, Stigma-Free Support, Anytime</h4> <p data-translate="impactStudents1Text">Providing 24/7 anonymous access dismantles the biggest barriers to seeking help.</p> </div> </div> <div class="impact-item"> <div class="icon">🧭</div> <div> <h4 data-translate="impactStudents2Title">From Confusion to Clarity</h4> <p data-translate="impactStudents2Text">A single, clear digital front door that intelligently guides students to the right level of care.</p> </div> </div> <div class="impact-item"> <div class="icon">🌱</div> <div> <h4 data-translate="impactStudents3Title">Empowering Self-Awareness</h4> <p data-translate="impactStudents3Text">A student dashboard to see mental health patterns, turning vague feelings into actionable insight.</p> </div> </div> </div> <div class="new-impact-column"> <h3 data-translate="impactCounselorsTitle">Impact on Counselors</h3> <div class="impact-item"> <div class="icon">⚙️</div> <div> <h4 data-translate="impactCounselors1Title">From Overwhelmed to Optimized</h4> <p data-translate="impactCounselors1Text">Automating administrative tasks to reduce burnout and focus time on students who need it most.</p> </div> </div> <div class="impact-item"> <div class="icon">🎯</div> <div> <h4 data-translate="impactCounselors2Title">Enabling Proactive, Targeted Care</h4> <p data-translate="impactCounselors2Text">Pre-assessment data allows counselors to prepare for sessions and tailor their approach effectively.</p> </div> </div> <div class="impact-item"> <div class="icon">📊</div> <div> <h4 data-translate="impactCounselors3Title">Data-Informed Prevention</h4> <p data-translate="impactCounselors3Text">Anonymized analytics help identify campus-wide trends to design proactive workshops.</p> </div> </div> </div> <div class="new-impact-column"> <h3 data-translate="impactInstitutionTitle">Impact on the Institution</h3> <div class="impact-item"> <div class="icon">💡</div> <div> <h4 data-translate="impactInstitution1Title">From Reactive to Proactive Strategy</h4> <p data-translate="impactInstitution1Text">A real-time, anonymized view of student wellbeing to make data-driven decisions.</p> </div> </div> <div class="impact-item"> <div class="icon">📈</div> <div> <h4 data-translate="impactInstitution2Title">Boosting Student Success & Retention</h4> <p data-translate="impactInstitution2Text">A powerful tool to increase retention rates and improve academic outcomes.</p> </div> </div> <div class="impact-item"> <div class="icon">🛡️</div> <div> <h4 data-translate="impactInstitution3Title">Building a Culture of Care & Safety</h4> <p data-translate="impactInstitution3Text">A documented, secure, and compliant support framework that mitigates risk.</p> </div> </div> </div> </div> </div> </section> </div>
+                            <div id="resources" class="page"> <section> <div class="container"> <h2 data-translate="resourcesTitle">Resource Hub</h2> <p class="text-center" data-translate="resourcesSubtitle">Find articles, exercises, and tools to help you on your wellness journey.</p> <div class="resource-category" data-search-tag="meditation, focus, relaxation, stress relief, mental wellness"> <h3 data-translate="videosTitle">Relaxing Videos</h3> <div class="resource-row"> <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank" class="resource-card" data-search-keywords="meditation, calm, study, focus"> <div class="video-embed"> <iframe title="10-Min Meditation for Students" src="https://www.youtube.com/embed/inpok4MKVLM" frameborder="0" allowfullscreen></iframe> </div> <div class="resource-card-content"> <h4 data-translate="video1Title">10-Min Meditation for Students</h4> <p data-translate="video1Desc">A quick, guided meditation to clear your mind before an exam.</p> </div> </a> <a href="https://www.youtube.com/watch?v=lFcQ_9g3gJg" target="_blank" class="resource-card" data-search-keywords="focus, study, music, ambient, concentration"> <div class="video-embed"> <iframe title="Deep Focus Music" src="https://www.youtube.com/embed/lFcQ_9g3gJg" frameborder="0" allowfullscreen></iframe> </div> <div class="resource-card-content"> <h4 data-translate="video2Title">Deep Focus Music</h4> <p data-translate="video2Desc">Ambient music to help you concentrate while studying.</p> </div> </a> </div> </div> <div class="resource-category" data-search-tag="audio, meditation, sounds, relaxation, anxiety"> <h3 data-translate="audioTitle">Guided Audio</h3> <div class="resource-row"> <a href="#" class="resource-card" data-search-keywords="ocean, waves, calm, relax, sleep"> <div class="resource-card-content audio-card-content"> <i class="fas fa-play-circle"></i> <div> <h4 data-translate="audio1Title">Calm Ocean Sounds</h4> <p data-translate="audio1Desc">Listen to soothing waves to reduce anxiety.</p> </div> </div> </a> <a href="#" class="resource-card" data-search-keywords="breathing, mindful, exercise, stress, meditation"> <div class="resource-card-content audio-card-content"> <i class="fas fa-play-circle"></i> <div> <h4 data-translate="audio2Title">Mindful Breathing Exercise</h4> <p data-translate="audio2Desc">A 5-minute guided audio to regulate your stress.</p> </div> </div> </a> </div> </div> <div class="resource-category" data-search-tag="books, habits, productivity, self-help"> <h3 data-translate="booksTitle">Helpful Books</h3> <div class="resource-row"> <a href="#" class="resource-card" data-search-keywords="atomic habits, productivity, self-improvement"> <img class="book-card-img" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1535115320l/40121378._SY475_.jpg" alt="Atomic Habits"> <div class="resource-card-content"> <h4 data-translate="book1Title">Atomic Habits</h4> <p data-translate="book1Author">James Clear</p> </div> </a> <a href="#" class="resource-card" data-search-keywords="power of habit, habits, psychology"> <img class="book-card-img" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1545854312l/12609433._SY475_.jpg" alt="The Power of Habit"> <div class="resource-card-content"> <h4 data-translate="book2Title">The Power of Habit</h4> <p data-translate="book2Author">Charles Duhigg</p> </div> </a> </div> </div> <div class="resource-category" data-search-tag="religious, spiritual, wisdom, philosophy"> <h3 data-translate="religiousBooksTitle">Spiritual & Religious Books</h3> <div class="resource-row"> <a href="#" class="resource-card" data-search-keywords="bhagavad gita, hinduism, spirituality, philosophy"> <img class="book-card-img" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386924012l/1321.jpg" alt="The Bhagavad Gita"> <div class="resource-card-content"> <h4 data-translate="religiousBook1Title">The Bhagavad Gita</h4> <p data-translate="religiousBook1Author">Timeless Wisdom</p> </div> </a> <a href="#" class="resource-card" data-search-keywords="dhammapada, buddha, buddhism, wisdom"> <img class="book-card-img" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388217373l/94425.jpg" alt="The Dhammapada"> <div class="resource-card-content"> <h4 data-translate="religiousBook2Title">The Dhammapada</h4> <p data-translate="religiousBook2Author">The Buddha's Path of Wisdom</p> </div> </a> </div> </div> </div> </section> </div>
+                            <div id="feature-ai" class="page"> <section> <div class="container"> <h2 data-translate="pageAiTitle"><i class="fas fa-chart-line"></i> Progress Analyzer</h2> <p class="text-center" data-translate="pageAiSubtitle">A holistic view of your academic and wellness journey.</p> <div class="progress-analyzer-grid"> <div class="dashboard-card"> <h3><i class="fas fa-graduation-cap"></i> Academic Performance</h3> <div class="chart-container"> <canvas id="progressMarksChart"></canvas> </div> </div> <div class="dashboard-card"> <h3><i class="fas fa-heartbeat"></i> Stress Level Correlation</h3> <div class="chart-container"> <canvas id="progressStressChart"></canvas> </div> </div> <div class="dashboard-card"> <h3><i class="fas fa-puzzle-piece"></i> Wellness Engagement</h3> <div class="chart-container"> <canvas id="progressWellnessChart"></canvas> </div> </div> <div class="dashboard-card"> <h3><i class="fas fa-lightbulb"></i> AI Insights</h3> <p data-translate="pageAiInsightText">Your performance shows a dip in Semester 3, which correlates with a reported increase in stress. This is a common pattern. Focusing on stress-management resources during this period could be beneficial. Your engagement with wellness activities also increased in Semester 4, which aligns with your academic recovery. Keep up the great work!</p> </div> </div> </div> </section> </div>
+                            <div id="feature-gamify" class="page"> <section> <div class="container"> <h2 data-translate="pageGamifyTitle"><i class="fas fa-gamepad"></i> Stress Reliever Game: Calm Breathing</h2> <p class="text-center" data-translate="pageGamifySubtitle">Feeling overwhelmed? Take a moment to sync your breath with our guided animation. Just a few minutes can make a big difference.</p> <div id="breathing-game"> <div id="breathing-circle" data-translate="breathingStart">Start</div> <button class="btn" id="breathing-start-btn" style="margin-top: 2rem;" data-translate="breathingStartBtn">Begin Exercise</button> </div> </div> </section> </div>
+                            <div id="feature-peer" class="page"> <section> <div class="container"> <h2 data-translate="pagePeerTitle"><i class="fas fa-user-friends"></i> Your AI Bestfriend</h2> <p class="text-center" data-translate="pagePeerSubtitle">Sometimes you just need someone to talk to. Our friendly AI chatbot is here to listen without judgment, 24/7. What's on your mind?</p> <div class="chat-container"> <div class="chat-window" id="friendly-chat-window"></div> <div class="chat-input"> <input type="text" id="friendly-chat-input" data-translate-placeholder="friendlyPlaceholder" placeholder="Type a message..."> <button id="friendly-chat-send"><i class="fas fa-paper-plane"></i></button> </div> </div> </div> </section> </div>
+                            <div id="feature-culture" class="page"> <section> <div class="container"> <h2 data-translate="pageCultureTitle"><i class="fas fa-om"></i> Cultural & Spiritual Corner</h2> <p class="text-center" data-translate="pageCultureSubtitle">Connect with your roots and find daily motivation. Here are some upcoming festivals and a quote to inspire you today.</p> <div class="cultural-grid"> <div class="cultural-card"> <h3 data-translate="pageCultureFestivalsTitle">Upcoming Festivals (Bhopal)</h3> <ul id="festival-list"></ul> </div> <div class="cultural-card" id="quote-of-the-day"> <h3 data-translate="pageCultureQuoteTitle">Quote of the Day</h3> <blockquote id="quote-text"></blockquote> <cite id="quote-author"></cite> </div> </div> </div> </section> </div>
+                            <div id="feature-safety" class="page"> <section> <div class="container"> <h2 data-translate="pageSafetyTitle"><i class="fas fa-shield-heart"></i> Connect with a Counselor</h2> <p class="text-center" data-translate="pageSafetySubtitle">Your well-being is our priority. Share your concerns with a professional campus counselor. Your submission is confidential and secure.</p> <div class="counselor-form"> <input type="text" id="counselor-subject" data-translate-placeholder="counselorSubjectPlaceholder" placeholder="Subject (e.g., Academic Stress)"> <textarea id="counselor-message" rows="8" data-translate-placeholder="counselorMessagePlaceholder" placeholder="Share your thoughts here... Your identity will remain anonymous."></textarea> <button class="btn" id="send-counselor-msg" data-translate="counselorSendBtn">Send Securely</button> <p id="counselor-confirmation" style="color: var(--success-color); margin-top: 1rem; display: none;" data-translate="counselorConfirmation">Your message has been sent. A counselor will be notified.</p> </div> </div> </section> </div>
+                            <div id="feature-express" class="page"> <section> <div class="container"> <div class="feed-header"> <h2 data-translate="pageExpressTitle"><i class="fas fa-globe-asia"></i> Community Express Spaces</h2> <button class="btn" id="create-post-btn"><i class="fas fa-plus"></i> <span data-translate="createPostBtn">Share a Thought</span></button> </div> <p class="text-center" data-translate="pageExpressSubtitle">Share your thoughts, ideas, and stories with an anonymous community of students from around the world. You are not alone.</p> <div class="feed-container" id="feed-container"></div> </div> </section> </div>
+                            <div id="sessions" class="page"> <section> <div class="container"> <div class="sessions-header"> <h2 data-translate="pageSessionsTitle"><i class="fas fa-calendar-alt"></i> Wellness Sessions</h2> <button class="btn counselor-only admin-only" id="add-session-btn" data-translate="addSessionBtn"><i class="fas fa-plus"></i> Add Session</button> </div> <p class="text-center" data-translate="pageSessionsSubtitle">Upcoming sessions curated for your well-being.</p> <div class="sessions-grid" id="sessions-grid"></div> </div> </section> </div>
+                            <div id="chatbot" class="page"> <section> <div class="container"> <h2 data-translate="pageChatbotTitle"><i class="fas fa-comment-dots"></i> AI Stress Assessment</h2> <p class="text-center" data-translate="pageChatbotSubtitle">Answer the questions to get a confidential assessment of your stress level.</p> <div class="chat-container"> <div class="chat-window" id="stress-chat-window"></div> <div class="chat-input"> <input type="text" id="stress-chat-input" data-translate-placeholder="stressPlaceholder" placeholder="Type your answer..."> <button id="stress-chat-send"><i class="fas fa-paper-plane"></i></button> </div> </div> <button class="btn" id="stress-test-restart-btn" data-translate="startAgainBtn">Start Again</button> </div> </section> </div>
+                            <div id="student-dashboard" class="page"> <section> <div class="container"> <h2 data-translate="dashboardTitle"><i class="fas fa-tachometer-alt"></i> Your Dashboard</h2> <p class="text-center" data-translate="dashboardSubtitle">Track your academic progress, stress levels, and engagement with wellness activities.</p> <div class="dashboard-grid"> <div class="dashboard-card"> <h3><i class="fas fa-graduation-cap"></i> Academic Performance</h3> <div class="chart-container"> <canvas id="dashboardMarksChart"></canvas> </div> </div> <div class="dashboard-card"> <h3><i class="fas fa-heartbeat"></i> Stress Level Trends</h3> <div class="chart-container"> <canvas id="dashboardStressChart"></canvas> </div> </div> <div class="dashboard-card"> <h3><i class="fas fa-puzzle-piece"></i> Wellness Engagement</h3> <div class="chart-container"> <canvas id="dashboardWellnessChart"></canvas> </div> </div> </div> </div> </section> </div>
+                            <div id="settings" class="page"> <section> <div class="container"> <h2 data-translate="settingsPageTitle"><i class="fas fa-cog"></i> Settings</h2> <p class="text-center" data-translate="settingsPageSubtitle">Manage your profile, preferences, and privacy settings.</p> <div class="feature-container"> <div class="settings-options"> <div class="form-group"> <label for="setting-username" data-translate="settingsUsername">Username</label> <input type="text" id="setting-username" value="student_user" disabled> </div> <div class="form-group"> <label for="setting-email" data-translate="settingsEmail">Email</label> <input type="email" id="setting-email" value="student@example.com"> </div> <div class="form-group"> <label for="setting-theme" data-translate="settingsTheme">Theme</label> <select id="setting-theme"> <option value="light" data-translate="themeLight">Light</option> <option value="dark" data-translate="themeDark">Dark</option> </select> </div> <div class="form-group"> <label for="setting-language" data-translate="settingsLanguage">Language</label> <select id="setting-language"> <option value="en" data-translate="langEnglish">English</option> <option value="hi" data-translate="langHindi">हिंदी</option> </select> </div> <button class="btn" id="save-settings-btn" data-translate="saveSettings">Save Settings</button> <p id="settings-save-confirmation" style="color: var(--success-color); margin-top: 1rem; display: none;" data-translate="settingsSaved">Settings saved successfully!</p> </div> <div class="settings-profile-preview" style="text-align: center;"> <img src="https://i.ibb.co/CBy126w/student-profile-pic.png" alt="Profile Picture" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color); margin-bottom: 1rem;"> <h3 id="preview-username" style="margin-bottom: 0.5rem; color: var(--heading-color);">Student User</h3> <p id="preview-email" style="font-size: 0.9rem; color: var(--gray-color);">student@example.com</p> </div> </div> </div> </section> </div>
+                            <div id="counselor-dashboard" class="page"> <section> <div class="container"> <h2 data-translate="counselorDashboardTitle"><i class="fas fa-user-md"></i> Counselor Dashboard</h2> <p class="text-center" data-translate="counselorDashboardSubtitle">Manage your appointments and access student wellness insights.</p> <div class="dashboard-grid"> <div class="dashboard-card"> <h3><i class="fas fa-calendar-check"></i> Today's Appointments</h3> <p>You have <strong>4</strong> appointments scheduled for today.</p> <a href="#" class="btn" style="margin-top: auto;">View Calendar</a> </div> <div class="dashboard-card"> <h3><i class="fas fa-envelope-open-text"></i> Pending Cases</h3> <p>There are <strong>2</strong> new anonymous student messages requiring your attention.</p> <a href="#" class="btn" style="margin-top: auto;">Review Messages</a> </div> <div class="dashboard-card"> <h3><i class="fas fa-plus-circle"></i> Host a Session</h3> <p>Create a new wellness session for students.</p> <a href="#" data-page="sessions" class="btn" style="margin-top: auto;" id="counselor-host-session-btn">Go to Sessions Page</a> </div> </div> <div class="counselor-calendar"> <h3>This Week's Schedule</h3> <div class="calendar-grid" id="counselor-calendar-grid"></div> </div> <div class="cases-table"> <h3>Anonymous Student Cases</h3> <table id="counselor-cases-table"></table> </div> </div> </section> </div>
+                            <div id="admin-dashboard" class="page"> <section> <div class="container"> <h2 data-translate="adminDashboardTitle"><i class="fas fa-user-shield"></i> Administrator Dashboard</h2> <p class="text-center" data-translate="adminDashboardSubtitle">Oversee platform usage and manage users.</p> <div class="dashboard-grid"> <div class="dashboard-card"> <h3><i class="fas fa-users"></i> User Statistics</h3> <div class="stat-card-grid"> <div class="stat-card"> <div class="stat-value">1,245</div> <div class="stat-label">Students</div> </div> <div class="stat-card"> <div class="stat-value">12</div> <div class="stat-label">Counselors</div> </div> </div> </div> <div class="dashboard-card"> <h3><i class="fas fa-info-circle"></i> System Status</h3> <p>All systems are operational.</p> <strong style="color: var(--success-color); font-size: 1.2rem;">99.9% Uptime</strong> </div> <div class="dashboard-card"> <h3><i class="fas fa-tasks"></i> Management</h3> <a href="#" class="btn" style="margin-top: 1rem;">Manage Users</a> <a href="#" data-page="sessions" class="btn secondary" style="margin-top: 1rem;">Manage Sessions</a> </div> </div> <div class="admin-tabs" id="admin-tabs"> <div class="admin-tab active" data-tab="analytics">Analytics</div> <div class="admin-tab" data-tab="users">User Management</div> </div> <div id="admin-tab-content-analytics" class="admin-tab-content active"> <div class="dashboard-grid"> <div class="dashboard-card"> <h3><i class="fas fa-chart-line"></i> User Growth</h3> <div class="chart-container"><canvas id="adminGrowthChart"></canvas></div> </div> <div class="dashboard-card"> <h3><i class="fas fa-chart-pie"></i> Feature Usage</h3> <div class="chart-container"><canvas id="adminUsageChart"></canvas></div> </div> <div class="dashboard-card"> <h3><i class="fas fa-chart-bar"></i> Top Resources</h3> <div class="chart-container"><canvas id="adminResourceChart"></canvas></div> </div> </div> </div> <div id="admin-tab-content-users" class="admin-tab-content"> <div class="user-table"> <table id="admin-user-table"></table> </div> </div> </div> </section> </div>
+                        </main>
+                        <div class="modal-overlay" id="add-session-modal"> <div class="modal-content"> <h3 data-translate="addSessionModalTitle">Add a New Session</h3> <form id="add-session-form"> <div class="form-group"><label for="session-title" data-translate="sessionTitleLabel">Session Title</label><input type="text" id="session-title" required></div> <div class="form-group"><label for="session-date" data-translate="sessionDateLabel">Date</label><input type="date" id="session-date" required></div> <div class="form-group"><label for="session-teacher-name" data-translate="sessionTeacherNameLabel">Teacher Name</label><input type="text" id="session-teacher-name" value="Dr. Ananya Sharma" required></div> <div class="form-group"><label for="session-teacher-details" data-translate="sessionTeacherDetailsLabel">Teacher Details</label><textarea id="session-teacher-details" rows="3" required>Ph.D. in Clinical Psychology, 10+ years experience.</textarea></div> <div class="form-group"><label for="session-teacher-photo" data-translate="sessionTeacherPhotoLabel">Teacher Photo URL</label><input type="text" id="session-teacher-photo" value="https://i.ibb.co/r7K032J/female-counselor.jpg"></div> <div style="text-align: right; margin-top: 2rem;"><button type="button" class="btn secondary" id="cancel-session-btn" data-translate="cancelBtn">Cancel</button><button type="submit" class="btn" data-translate="saveBtn">Save Session</button></div> </form> </div> </div>
+                        <div class="modal-overlay" id="create-post-modal"> <div class="modal-content"> <h3 data-translate="createPostModalTitle">Share Your Thoughts</h3> <form id="create-post-form"> <div class="form-group"> <label for="post-content" data-translate="postContentLabel">Your anonymous message:</label> <textarea id="post-content" rows="6" required data-translate-placeholder="postContentPlaceholder" placeholder="What's on your mind..."></textarea> </div> <div style="text-align: right; margin-top: 2rem;"> <button type="button" class="btn secondary" id="cancel-post-btn" data-translate="cancelBtn">Cancel</button> <button type="submit" class="btn" data-translate="postBtn">Post</button> </div> </form> </div> </div>
+                        <footer class="footer"> <p>&copy; 2025 MANN MITRA | STARWEAVE | SISTEC | BHOPAL, MADHYA PRADESH, INDIA</p> </footer>
+                    </div>
+                `;
+            };
+
+            const destroyAllCharts = () => {
+                Object.values(chartInstances).forEach(chart => {
+                    if (chart) chart.destroy();
+                });
+                chartInstances = {};
+            };
+
+            const showPage = (pageId) => {
+                const appWrapper = document.getElementById('app-wrapper');
+                if (!appWrapper) return;
+                appWrapper.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                    window.scrollTo(0, 0);
+                    document.querySelectorAll('.main-nav a, .mobile-nav-container a').forEach(link => {
+                        link.classList.toggle('active', link.dataset.page === pageId);
+                    });
+                    document.dispatchEvent(new CustomEvent('pageChanged', { detail: { pageId } }));
+                }
+            };
+
+            const applyTheme = () => {
+                document.body.classList.toggle('dark-mode', currentTheme === 'dark');
+                document.querySelectorAll('.theme-toggle').forEach(btn => {
+                    btn.innerHTML = currentTheme === 'dark' ? `<i class="fas fa-sun"></i>` : `<i class="fas fa-moon"></i>`;
+                });
+                document.documentElement.style.setProperty('--card-bg-rgb', getPrimaryRgb());
+                const activePage = document.querySelector('.page.active');
+                if(activePage) {
+                    document.dispatchEvent(new CustomEvent('pageChanged', { detail: { pageId: activePage.id } }));
+                }
+            };
+            
+            const changeLanguage = (lang) => {
+                currentLang = lang;
+                localStorage.setItem('language', lang);
+                document.querySelectorAll('[data-translate]').forEach(el => {
+                    const key = el.dataset.translate;
+                    if (translations[lang]?.[key]) {
+                        let text = translations[lang][key];
+                        if (key === 'signupPrompt') text += `<a id="show-signup-inner">${translations[lang].signupLink}</a>`;
+                        if (key === 'loginPrompt') text += `<a id="show-login-inner">${translations[lang].loginLink}</a>`;
+                        el.innerHTML = text;
+                    }
+                });
+                document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+                    const key = el.dataset.translatePlaceholder;
+                    if (translations[lang]?.[key]) el.placeholder = translations[lang][key];
+                });
+                document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+                const activePage = document.querySelector('.page.active');
+                if (activePage) document.dispatchEvent(new CustomEvent('pageChanged', { detail: { pageId: activePage.id } }));
+                const searchInput = document.getElementById('header-search-input');
+                if (searchInput) searchInput.placeholder = translations[currentLang].searchPlaceholder || 'Search...';
+                setupNotifications();
+            };
+            
+            const setupAuth = () => {
+                const loginPage = document.getElementById('login-page');
+                const signupPage = document.getElementById('signup-page');
+                const roleSelectionLogin = document.getElementById('role-selection');
+                const roleSelectionSignup = document.getElementById('signup-role-selection');
+                const authFormsContainer = document.getElementById('auth-forms');
+                const signupAuthFormsContainer = document.getElementById('signup-auth-forms');
+                const loginForm = document.getElementById('login-form');
+                const signupForm = document.getElementById('signup-form');
+                let selectedRole = null;
+
+                document.body.addEventListener('click', e => {
+                    if (e.target.matches('#show-signup') || e.target.matches('#show-signup-inner')) {
+                        e.preventDefault();
+                        loginPage.classList.add('hidden'); signupPage.classList.remove('hidden');
+                        signupAuthFormsContainer.style.display = 'none';
+                        roleSelectionSignup.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                    }
+                    if (e.target.matches('#show-login') || e.target.matches('#show-login-inner')) {
+                        e.preventDefault();
+                        signupPage.classList.add('hidden'); loginPage.classList.remove('hidden');
+                        authFormsContainer.style.display = 'none';
+                        roleSelectionLogin.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                    }
+                });
+
+                const handleRoleSelection = (role, container) => {
+                    selectedRole = role;
+                    container.querySelectorAll('button').forEach(btn => btn.classList.toggle('selected', btn.dataset.role === role));
+                    const formContainer = container === roleSelectionLogin ? authFormsContainer : signupAuthFormsContainer;
+                    formContainer.style.display = 'block';
+                };
+
+                roleSelectionLogin.addEventListener('click', e => {
+                    if(e.target.tagName === 'BUTTON') handleRoleSelection(e.target.dataset.role, roleSelectionLogin);
+                });
+                roleSelectionSignup.addEventListener('click', e => {
+                    if(e.target.tagName === 'BUTTON') handleRoleSelection(e.target.dataset.role, roleSelectionSignup);
+                });
+
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const username = document.getElementById('login-username').value.trim();
+                    const password = document.getElementById('login-password').value.trim();
+                    const errorMessage = document.getElementById('login-error-message');
+                    const users = JSON.parse(localStorage.getItem('mannMitraUsers')) || [];
+                    const user = users.find(u => u.username === username && u.role === selectedRole);
+                    if (user && user.password === password) { errorMessage.textContent = '\u00A0'; handleSuccessfulLogin(user.role); }
+                    else { errorMessage.textContent = 'Invalid username, password, or role.'; }
+                });
+
+                signupForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const username = document.getElementById('signup-username').value.trim();
+                    const email = document.getElementById('signup-email').value.trim();
+                    const password = document.getElementById('signup-password').value;
+                    const confirmPassword = document.getElementById('signup-confirm-password').value;
+                    const errorMessage = document.getElementById('signup-error-message');
+                    if (password !== confirmPassword) { errorMessage.textContent = 'Passwords do not match.'; return; }
+                    const users = JSON.parse(localStorage.getItem('mannMitraUsers')) || [];
+                    if (users.find(u => (u.username === username || u.email === email) && u.role === selectedRole)) { errorMessage.textContent = 'Username or email already exists for this role.'; return; }
+                    users.push({ username, email, password, role: selectedRole });
+                    localStorage.setItem('mannMitraUsers', JSON.stringify(users));
+                    errorMessage.textContent = '\u00A0';
+                    handleSuccessfulLogin(selectedRole);
+                });
+            };
+
+            const handleSuccessfulLogin = (role) => {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userRole', role);
+                document.getElementById('login-page').style.opacity = '0';
+                document.getElementById('signup-page').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('signup-page').classList.add('hidden');
+                    document.getElementById('app-wrapper').classList.remove('hidden');
+                    document.getElementById('app-wrapper').style.animation = 'fadeIn 0.5s';
+                    setupMainApp();
+                }, 500);
+            };
+            
+            const setupMainApp = () => {
+                const userRole = sessionStorage.getItem('userRole');
+                const navContainer = document.getElementById('main-nav');
+                const hamburgerBtn = document.getElementById('hamburger-menu');
+                const mobileNavContainer = document.getElementById('mobile-nav-container');
+                const searchInput = document.getElementById('header-search-input');
+                const profileDropdown = document.getElementById('profile-dropdown');
+
+                // --- ROLE-BASED NAVIGATION & UI ---
+                const navLinks = {
+                    student: [ { page: 'home', textKey: 'navHome' }, { page: 'resources', textKey: 'navResources' }, { page: 'sessions', textKey: 'navSessions' }, { page: 'feature-express', textKey: 'featureExpressTitle' }, { page: 'chatbot', textKey: 'navStressTest' } ],
+                    counselor: [ { page: 'counselor-dashboard', textKey: 'navCounselorDashboard' }, { page: 'sessions', textKey: 'navCounselorSessions' }, { page: 'feature-safety', textKey: 'navCounselorCases' }, { page: 'resources', textKey: 'navResources' } ],
+                    admin: [ { page: 'admin-dashboard', textKey: 'navAdminDashboard' }, { page: 'feature-safety', textKey: 'navAdminUsers' }, { page: 'sessions', textKey: 'navCounselorSessions' }, { page: 'resources', textKey: 'navResources' } ]
+                };
+
+                const renderNav = () => {
+                    const linksForRole = navLinks[userRole] || navLinks.student;
+                    navContainer.innerHTML = `<ul>${linksForRole.map(link => `<li><a data-page="${link.page}" data-translate="${link.textKey}"></a></li>`).join('')}</ul>`;
+                    mobileNavContainer.innerHTML = '';
+                    mobileNavContainer.appendChild(navContainer.cloneNode(true));
+                    mobileNavContainer.appendChild(document.querySelector('.header-actions').cloneNode(true));
+                };
+                
+                renderNav();
+                
+                document.querySelectorAll('.counselor-only, .admin-only').forEach(el => el.style.display = 'none');
+                if (userRole === 'counselor') document.querySelectorAll('.counselor-only').forEach(el => el.style.display = 'inline-flex');
+                if (userRole === 'admin') document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'inline-flex');
+                
+                const dashboardLink = profileDropdown.querySelector('[data-page="student-dashboard"]');
+                if(dashboardLink) dashboardLink.dataset.page = `${userRole}-dashboard`;
+
+                const closeMobileNav = () => { mobileNavContainer.classList.remove('open'); hamburgerBtn.innerHTML = '<i class="fas fa-bars"></i>'; };
+
+                document.body.addEventListener('click', e => {
+                    const target = e.target;
+                    const navLink = target.closest('[data-page]');
+                    if (navLink) { e.preventDefault(); closeMobileNav(); showPage(navLink.dataset.page); }
+                    if (target.closest('#hamburger-menu')) { mobileNavContainer.classList.toggle('open'); hamburgerBtn.innerHTML = mobileNavContainer.classList.contains('open') ? `<i class="fas fa-times"></i>` : `<i class="fas fa-bars"></i>`; } 
+                    else if (!mobileNavContainer.contains(target)) { closeMobileNav(); }
+                    if (target.closest('#profile-pic-btn')) { e.stopPropagation(); document.getElementById('profile-dropdown').classList.toggle('show'); document.getElementById('notification-dropdown').classList.remove('show'); } 
+                    else if (!target.closest('.profile-dropdown-container')) { document.getElementById('profile-dropdown').classList.remove('show'); }
+                    if (target.closest('#notification-btn')) { e.stopPropagation(); document.getElementById('notification-dropdown').classList.toggle('show'); document.getElementById('profile-dropdown').classList.remove('show'); document.getElementById('notification-count').style.display = 'none'; } 
+                    else if (!target.closest('.notification-icon-container')) { document.getElementById('notification-dropdown').classList.remove('show'); }
+                    if(target.closest('.lang-btn')) { changeLanguage(target.closest('.lang-btn').dataset.lang); }
+                    if(target.closest('.theme-toggle')) { currentTheme = currentTheme === 'light' ? 'dark' : 'light'; localStorage.setItem('theme', currentTheme); applyTheme(); }
+                    if(target.closest('#logout-btn')) { e.preventDefault(); sessionStorage.clear(); location.reload(); }
+                    if(target.closest('#create-post-btn')) { document.getElementById('create-post-modal').classList.add('visible'); }
+                    if(target.closest('#cancel-post-btn') || e.target.id === 'create-post-modal') { document.getElementById('create-post-modal').classList.remove('visible'); }
+                    if(target.closest('#counselor-host-session-btn')) { showPage('sessions'); setTimeout(() => document.getElementById('add-session-btn').click(), 100); }
+                });
+
+                searchInput.addEventListener('input', () => {
+                    const query = searchInput.value.toLowerCase();
+                    if (document.getElementById('resources').classList.contains('active')) {
+                        const allResourceCategories = document.querySelectorAll('.resource-category');
+                        if (query.length > 1) {
+                            allResourceCategories.forEach(category => {
+                                let hasVisible = false;
+                                category.querySelectorAll('.resource-card').forEach(card => {
+                                    const keywords = (card.dataset.searchKeywords || '').toLowerCase();
+                                    const title = (card.querySelector('h4')?.textContent || '').toLowerCase();
+                                    const isMatch = title.includes(query) || keywords.includes(query);
+                                    card.style.display = isMatch ? 'flex' : 'none';
+                                    if (isMatch) hasVisible = true;
+                                });
+                                category.style.display = hasVisible ? 'block' : 'none';
+                            });
+                        } else {
+                            allResourceCategories.forEach(c => { c.style.display = 'block'; c.querySelectorAll('.resource-card').forEach(card => card.style.display = 'flex'); });
+                        }
+                    }
+                });
+
+                setupFeatureListeners();
+                setupNotifications();
+                applyTheme();
+                changeLanguage(currentLang);
+                const homePage = { student: 'home', counselor: 'counselor-dashboard', admin: 'admin-dashboard' };
+                showPage(homePage[userRole] || 'home');
+            };
+
+            function setupFeatureListeners() {
+                document.addEventListener('pageChanged', e => {
+                    const { pageId } = e.detail;
+                    destroyAllCharts();
+                    if (pageId !== 'feature-gamify' && breathingInterval) { clearInterval(breathingInterval); breathingInterval = null; }
+                    switch (pageId) {
+                        case 'sessions': setupSessionsPage(); break;
+                        case 'chatbot': setupStressTestChatbot(); break;
+                        case 'feature-ai': setupProgressAnalyzer(); break;
+                        case 'feature-gamify': setupBreathingGame(); break;
+                        case 'feature-peer': setupFriendlyChatbot(); break;
+                        case 'feature-culture': setupCulturalPage(); break;
+                        case 'feature-safety': setupCounselorForm(); break;
+                        case 'feature-express': setupCommunityFeed(); break;
+                        case 'student-dashboard': setupStudentDashboard(); break;
+                        case 'counselor-dashboard': setupCounselorDashboard(); break;
+                        case 'admin-dashboard': setupAdminDashboard(); break;
+                        case 'settings': setupSettingsPage(); break;
+                    }
+                });
+            }
+            
+            function setupNotifications() {
+                const notificationList = document.getElementById('notification-list');
+                const notificationCount = document.getElementById('notification-count');
+                const dummyNotifications = [ { id: 1, messageKey: 'notificationNewReply', time: '5m ago', icon: 'fas fa-comment-dots' }, { id: 2, messageKey: 'notificationCounselorMsg', time: '1h ago', icon: 'fas fa-envelope' }, { id: 3, messageKey: 'notificationSessionReminder', time: '3h ago', icon: 'fas fa-calendar-check' } ];
+                if (dummyNotifications.length > 0) {
+                    notificationCount.textContent = dummyNotifications.length;
+                    notificationCount.style.display = 'flex';
+                    notificationList.innerHTML = dummyNotifications.map(n => ` <a href="#" class="notification-item"> <i class="${n.icon}"></i> <div class="content"><strong>${translations[currentLang][n.messageKey] || translations['en'][n.messageKey]}</strong></div> <span class="timestamp">${n.time}</span> </a>`).join('');
+                } else {
+                    notificationList.innerHTML = `<p class="no-notifications">No new notifications.</p>`;
+                    notificationCount.style.display = 'none';
+                }
+            }
+            
+            function createChart(canvasId, type, data, options) {
+                const canvas = document.getElementById(canvasId);
+                if (canvas) {
+                    chartInstances[canvasId] = new Chart(canvas.getContext('2d'), { type, data, options });
+                }
+            }
+            
+            function setupProgressAnalyzer() {
+                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+                const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
+                const dangerColor = getComputedStyle(document.documentElement).getPropertyValue('--danger-color').trim();
+                const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-color').trim();
+                const headingColor = getComputedStyle(document.documentElement).getPropertyValue('--heading-color').trim();
+                const lightGrayColor = getComputedStyle(document.documentElement).getPropertyValue('--light-gray-color').trim();
+                const chartOptions = { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { color: lightGrayColor }, ticks: { color: textColor } }, y: { beginAtZero: true, max: 10, grid: { color: lightGrayColor }, ticks: { color: textColor } } }, plugins: { legend: { labels: { color: headingColor } } } };
+                
+                createChart('progressMarksChart', 'line', { labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5'], datasets: [{ label: 'CGPA', data: [7.5, 8.2, 7.1, 8.5, 8.1], borderColor: primaryColor, backgroundColor: primaryColor + '33', fill: true, tension: 0.4 }] }, chartOptions);
+                createChart('progressStressChart', 'bar', { labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5'], datasets: [{ label: 'Avg. Stress', data: [4, 5, 8, 6, 5], backgroundColor: dangerColor + '80', borderColor: dangerColor, borderWidth: 1 }] }, chartOptions);
+                createChart('progressWellnessChart', 'doughnut', { labels: ['Sessions', 'Resources', 'Community'], datasets: [{ data: [3, 12, 5], backgroundColor: [primaryColor, accentColor, '#8e44ad'], hoverOffset: 4 }] }, { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: headingColor } } } });
+            }
+            
+            function setupCounselorDashboard() {
+                const calendarGrid = document.getElementById('counselor-calendar-grid');
+                const casesTable = document.getElementById('counselor-cases-table');
+                if(!calendarGrid) return;
+
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                calendarGrid.innerHTML = days.map(d => `<div class="calendar-day">${d}</div>`).join('');
+                for(let i=0; i<35; i++) {
+                    const dateCell = document.createElement('div');
+                    dateCell.className = 'calendar-date';
+                    if(i>3 && i < 32) dateCell.innerHTML = `<span>${i-3}</span>`;
+                    if(i === 9) dateCell.innerHTML += `<div class="calendar-appointment">10 AM: S. Gupta</div>`;
+                    if(i === 11) dateCell.innerHTML += `<div class="calendar-appointment">2 PM: R. Khan</div>`;
+                    calendarGrid.appendChild(dateCell);
+                }
+                const cases = [{id: 1, subject: 'Exam Anxiety', date: '2025-09-20', status: 'New'}, {id: 2, subject: 'Feeling Lonely', date: '2025-09-19', status: 'Replied'}, {id: 3, subject: 'Procrastination', date: '2025-09-18', status: 'Closed'}];
+                casesTable.innerHTML = `<thead><tr><th>Subject</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${cases.map(c => `<tr><td>${c.subject}</td><td>${c.date}</td><td><span class="status-badge status-${c.status.toLowerCase()}">${c.status}</span></td><td><button class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View</button></td></tr>`).join('')}
+                </tbody>`;
+            }
+
+            function setupAdminDashboard() {
+                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+                const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
+                const secondaryColor = getComputedStyle(document.documentElement).getPropertyValue('--secondary-color').trim();
+                const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-color').trim();
+                const headingColor = getComputedStyle(document.documentElement).getPropertyValue('--heading-color').trim();
+                const lightGrayColor = getComputedStyle(document.documentElement).getPropertyValue('--light-gray-color').trim();
+                
+                createChart('adminGrowthChart', 'line', { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Total Users', data: [520, 610, 750, 900, 1150, 1245], borderColor: primaryColor, fill: false, tension: 0.4 }] }, { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: false, grid: { color: lightGrayColor }, ticks: { color: textColor } }, x: { grid: { color: lightGrayColor }, ticks: { color: textColor } } }, plugins: { legend: { labels: { color: headingColor } } } });
+                createChart('adminUsageChart', 'doughnut', { labels: ['Stress Test', 'Resources', 'Community', 'Sessions'], datasets: [{ data: [450, 820, 250, 150], backgroundColor: [primaryColor, accentColor, secondaryColor, '#e74c3c'], hoverOffset: 4 }] }, { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: headingColor } } } });
+                createChart('adminResourceChart', 'bar', { labels: ['Meditation Videos', 'Habit Books', 'Breathing Exercises'], datasets: [{ label: 'Access Count', data: [580, 420, 650], backgroundColor: [primaryColor+'80', accentColor+'80', secondaryColor+'80'] }] }, { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: lightGrayColor }, ticks: { color: textColor } }, y: { grid: { color: lightGrayColor }, ticks: { color: textColor } } } });
+                
+                const users = [{id: 1, name: 'student_user', role: 'Student', joined: '2025-01-15'}, {id: 2, name: 'counselor_anna', role: 'Counselor', joined: '2025-01-10'}];
+                document.getElementById('admin-user-table').innerHTML = `<thead><tr><th>Username</th><th>Role</th><th>Date Joined</th><th>Actions</th></tr></thead><tbody>${users.map(u => `<tr><td>${u.name}</td><td>${u.role}</td><td>${u.joined}</td><td><button class="btn secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Suspend</button></td></tr>`).join('')}</tbody>`;
+
+                const tabs = document.querySelectorAll('.admin-tab');
+                const tabContents = document.querySelectorAll('.admin-tab-content');
+                document.getElementById('admin-tabs').addEventListener('click', e => {
+                    if(!e.target.classList.contains('admin-tab')) return;
+                    tabs.forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+                    tabContents.forEach(content => {
+                        content.classList.toggle('active', content.id.includes(e.target.dataset.tab));
+                    });
+                });
+            }
+
+            function setupStudentDashboard() {
+                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+                const secondaryColor = getComputedStyle(document.documentElement).getPropertyValue('--secondary-color').trim();
+                const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
+                const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-color').trim();
+                const headingColor = getComputedStyle(document.documentElement).getPropertyValue('--heading-color').trim();
+                const lightGrayColor = getComputedStyle(document.documentElement).getPropertyValue('--light-gray-color').trim();
+                const chartOptions = { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { color: lightGrayColor }, ticks: { color: textColor } }, y: { beginAtZero: true, max: 10, grid: { color: lightGrayColor }, ticks: { color: textColor } } }, plugins: { legend: { labels: { color: headingColor } } } };
+                
+                createChart('dashboardMarksChart', 'line', { labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5'], datasets: [{ label: 'CGPA', data: [7.5, 8.2, 7.1, 8.5, 8.1], borderColor: primaryColor, backgroundColor: primaryColor + '33', fill: true, tension: 0.4 }] }, chartOptions);
+                createChart('dashboardStressChart', 'bar', { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Avg. Stress', data: [6, 7, 5, 8, 6, 7], backgroundColor: secondaryColor + '80', borderColor: secondaryColor, borderWidth: 1 }] }, chartOptions);
+                createChart('dashboardWellnessChart', 'doughnut', { labels: ['Sessions', 'Resources', 'Community'], datasets: [{ data: [3, 12, 5], backgroundColor: [primaryColor, accentColor, '#8e44ad'], hoverOffset: 4 }] }, { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: headingColor } } } });
+            }
+
+            function setupSettingsPage() {
+                const settingTheme = document.getElementById('setting-theme');
+                const settingLanguage = document.getElementById('setting-language');
+                const saveSettingsBtn = document.getElementById('save-settings-btn');
+                const settingsSaveConfirmation = document.getElementById('settings-save-confirmation');
+                if(!settingTheme) return;
+
+                settingTheme.value = currentTheme;
+                settingLanguage.value = currentLang;
+
+                settingTheme.onchange = (e) => { currentTheme = e.target.value; localStorage.setItem('theme', currentTheme); applyTheme(); };
+                settingLanguage.onchange = (e) => { currentLang = e.target.value; changeLanguage(currentLang); };
+
+                saveSettingsBtn.onclick = () => {
+                    settingsSaveConfirmation.style.display = 'block';
+                    setTimeout(() => { settingsSaveConfirmation.style.display = 'none'; }, 3000);
+                };
+            }
+            
+            function setupSessionsPage() {
+                const sessionsGrid = document.getElementById('sessions-grid');
+                if (!sessionsGrid) return;
+                const addSessionBtn = document.getElementById('add-session-btn');
+                const sessionModal = document.getElementById('add-session-modal');
+                const cancelSessionBtn = document.getElementById('cancel-session-btn');
+                const addSessionForm = document.getElementById('add-session-form');
+                const defaultSessions = [ { date: new Date(2025, 8, 22), title: 'Exam Stress Workshop', description: 'Learn techniques to manage exam-related anxiety and improve focus.', teacherName: 'Dr. Ananya Sharma', teacherDetails: 'Ph.D. in Clinical Psychology, 10+ years experience.', teacherPhoto: 'https://i.ibb.co/r7K032J/female-counselor.jpg' }, { date: new Date(2025, 8, 28), title: 'Mindfulness Meditation for Beginners', description: 'A guided session to introduce mindfulness practices for daily calm.', teacherName: 'Mr. Rohan Kapoor', teacherDetails: 'Certified Yoga & Meditation Instructor.', teacherPhoto: 'https://i.ibb.co/Q83L2tG/male-counselor.jpg' }, { date: new Date(2025, 9, 5), title: 'Effective Time Management Skills', description: 'Strategies to organize your studies and maximize productivity.', teacherName: 'Ms. Pooja Verma', teacherDetails: 'Academic Success Coach.', teacherPhoto: 'https://i.ibb.co/5c0vX3x/female-teacher.jpg' } ];
+                const getSessions = () => { const customSessions = JSON.parse(localStorage.getItem('customSessions')) || []; return [...defaultSessions, ...customSessions.map(s => ({...s, date: new Date(s.date)}))]; };
+                const renderSessions = () => { const sessions = getSessions().sort((a, b) => a.date - b.date); sessionsGrid.innerHTML = sessions.length === 0 ? `<p class="text-center" style="grid-column: 1 / -1;">No upcoming sessions.</p>` : sessions.map(session => { const formattedDate = session.date.toLocaleDateString(currentLang, { year: 'numeric', month: 'long', day: 'numeric' }); return ` <div class="session-card"> <div class="session-card-header"> <span>${formattedDate}</span><h4>${session.title}</h4> </div> <div class="session-card-content"> <p>${session.description}</p> <div class="teacher-info"> <img src="${session.teacherPhoto}" alt="${session.teacherName}"> <div class="teacher-details"> <h5>${session.teacherName}</h5><span>${session.teacherDetails}</span> </div> </div> </div> </div>`; }).join(''); };
+                addSessionBtn.onclick = () => sessionModal.classList.add('visible');
+                cancelSessionBtn.onclick = () => sessionModal.classList.remove('visible');
+                sessionModal.onclick = (e) => { if(e.target === sessionModal) sessionModal.classList.remove('visible'); };
+                addSessionForm.onsubmit = (e) => { e.preventDefault(); const customSessions = JSON.parse(localStorage.getItem('customSessions')) || []; const [year, month, day] = document.getElementById('session-date').value.split('-').map(Number); customSessions.push({ title: document.getElementById('session-title').value.trim(), date: new Date(year, month - 1, day).toISOString(), description: "User-added session.", teacherName: document.getElementById('session-teacher-name').value.trim(), teacherDetails: document.getElementById('session-teacher-details').value.trim(), teacherPhoto: document.getElementById('session-teacher-photo').value.trim() }); localStorage.setItem('customSessions', JSON.stringify(customSessions)); renderSessions(); sessionModal.classList.remove('visible'); addSessionForm.reset(); };
+                renderSessions();
+            }
+            
+            function setupStressTestChatbot() {
+                const chatWindow = document.getElementById('stress-chat-window');
+                if (!chatWindow) return;
+                const chatInput = document.getElementById('stress-chat-input');
+                const chatSendBtn = document.getElementById('stress-chat-send');
+                const restartBtn = document.getElementById('stress-test-restart-btn');
+                chatWindow.innerHTML = ''; chatInput.disabled = false; chatSendBtn.disabled = false; restartBtn.style.display = 'none';
+                const questions = [ { q: "1/5: How often do you feel worried or tense?", v: ['often', 'sometimes', 'rarely', 'always', 'not'] }, { q: "2/5: Do you feel overwhelmed by your studies?", v: ['very', 'somewhat', 'not', 'yes', 'no'] }, { q: "3/5: Have you noticed changes in your sleep recently?", v: ['yes', 'no', 'little', 'lot'] }, { q: "4/5: Do you feel more irritable or frustrated than usual?", v: ['very', 'often', 'sometimes', 'not'] }, { q: "5/5: Do you feel you have enough support?", v: ['yes', 'no', 'somewhat'] } ];
+                let currentQ, userAnswers;
+                const addMessage = (text, sender) => { const msg = document.createElement('div'); msg.className = `message ${sender}`; msg.innerHTML = `<div class="msg-content">${text}</div>`; chatWindow.appendChild(msg); chatWindow.scrollTop = chatWindow.scrollHeight; };
+                const askQuestion = () => { if (currentQ < questions.length) { addMessage(questions[currentQ].q, 'bot'); chatInput.focus(); } else { analyzeResults(); } };
+                const analyzeResults = () => { addMessage("Analyzing responses...", 'bot'); let score = 0; userAnswers.forEach(ans => { const val = ans.toLowerCase(); if (val.includes('often') || val.includes('very') || val.includes('yes') || val.includes('always')) score += 2; if (val.includes('sometimes') || val.includes('somewhat') || val.includes('little')) score += 1; }); const normalizedScore = Math.min(10, (score / (questions.length * 2)) * 10).toFixed(1); let feedback = normalizedScore <= 3.5 ? "Your stress level seems low. Keep it up!" : normalizedScore <= 7.0 ? "You may be experiencing moderate stress. Explore our resources." : "Your stress level appears high. Consider connecting with a counselor."; chatWindow.insertAdjacentHTML('beforeend', `<div class="result-display"><h3>Your Score: ${normalizedScore} / 10</h3><p>${feedback}</p></div>`); chatInput.disabled = true; chatSendBtn.disabled = true; restartBtn.style.display = 'block'; };
+                const handleUserInput = () => { const text = chatInput.value.trim(); if (text && currentQ < questions.length) { if (questions[currentQ].v.some(key => text.toLowerCase().includes(key))) { addMessage(text, 'user'); userAnswers.push(text); chatInput.value = ''; currentQ++; setTimeout(askQuestion, 700); } else { addMessage(`I didn't quite understand. Please use words like: ${questions[currentQ].v.join(', ')}.`, 'bot error'); } } };
+                const startChat = () => { chatWindow.innerHTML = ''; chatInput.disabled = false; chatSendBtn.disabled = false; restartBtn.style.display = 'none'; userAnswers = []; currentQ = 0; addMessage("Hi! I'll ask 5 quick questions to check your current stress level.", 'bot'); setTimeout(askQuestion, 1200); };
+                chatSendBtn.onclick = handleUserInput;
+                chatInput.onkeypress = (e) => { if (e.key === 'Enter') handleUserInput(); };
+                restartBtn.onclick = startChat;
+                startChat();
+            }
+            
+            function setupBreathingGame() {
+                const breathingBtn = document.getElementById('breathing-start-btn');
+                if (!breathingBtn) return;
+                const breathingGame = document.getElementById('breathing-game');
+                const breathingCircle = document.getElementById('breathing-circle');
+                if (breathingInterval) clearInterval(breathingInterval); breathingInterval = null;
+                breathingGame.classList.remove('active', 'breathing'); breathingCircle.style.transform = 'scale(1)'; breathingCircle.textContent = translations[currentLang].breathingStart || 'Start'; breathingBtn.textContent = translations[currentLang].breathingStartBtn || 'Begin Exercise';
+                breathingBtn.onclick = () => {
+                    if (breathingGame.classList.contains('active')) { clearInterval(breathingInterval); breathingInterval = null; breathingGame.classList.remove('active', 'breathing'); breathingCircle.style.transform = 'scale(1)'; breathingCircle.textContent = translations[currentLang].breathingStart || 'Start'; breathingBtn.textContent = translations[currentLang].breathingStartBtn || 'Begin Exercise';
+                    } else {
+                        breathingGame.classList.add('active'); breathingBtn.textContent = translations[currentLang].breathingStopBtn || 'Stop Exercise';
+                        const runCycle = () => {
+                            breathingCircle.textContent = translations[currentLang].breathingIn || 'Breathe In'; breathingGame.classList.add('breathing'); breathingCircle.style.transition = 'transform 4s ease-in-out'; breathingCircle.style.transform = 'scale(1.2)';
+                            setTimeout(() => { breathingCircle.textContent = translations[currentLang].breathingHold || 'Hold'; breathingCircle.style.transition = 'transform 3s ease-in-out'; }, 4000);
+                            setTimeout(() => { breathingCircle.textContent = translations[currentLang].breathingOut || 'Breathe Out'; breathingGame.classList.remove('breathing'); breathingCircle.style.transition = 'transform 7s ease-in-out'; breathingCircle.style.transform = 'scale(0.9)'; }, 7000);
+                            setTimeout(() => { breathingCircle.style.transition = 'transform 0.5s ease-out'; breathingCircle.style.transform = 'scale(1)'; }, 14000);
+                        };
+                        runCycle(); breathingInterval = setInterval(runCycle, 15000);
+                    }
+                };
+            }
+            
+            function setupFriendlyChatbot() {
+                const chatWindow = document.getElementById('friendly-chat-window');
+                if (!chatWindow) return;
+                const chatInput = document.getElementById('friendly-chat-input');
+                const chatSendBtn = document.getElementById('friendly-chat-send');
+                const addMessage = (text, sender) => { const msg = document.createElement('div'); msg.className = `message ${sender}`; msg.innerHTML = `<div class="msg-content">${text}</div>`; chatWindow.appendChild(msg); chatWindow.scrollTop = chatWindow.scrollHeight; };
+                const responses = { greeting: { triggers: ["hello", "hi", "hey"], replies: ["Hi there! How's your day going?", "Hello! What's on your mind?"] }, sadness: { triggers: ["sad", "unhappy", "down"], replies: ["I'm sorry to hear that. I'm here if you want to talk.", "It's okay to feel down sometimes."] }, stress: { triggers: ["stressed", "overwhelmed", "anxious"], replies: ["It sounds like a lot. Take a deep breath.", "Stress is tough. What's the biggest pressure right now?"] }, happiness: { triggers: ["happy", "great", "awesome"], replies: ["That's wonderful to hear!", "I'm so glad you're having a good day."] } };
+                const defaultReplies = ["Thanks for sharing.", "I see. Could you elaborate?", "I'm listening."];
+                const getResponse = (input) => { for (const intent in responses) { if (responses[intent].triggers.some(trigger => input.toLowerCase().includes(trigger))) { const replies = responses[intent].replies; return replies[Math.floor(Math.random() * replies.length)]; } } return defaultReplies[Math.floor(Math.random() * defaultReplies.length)]; };
+                const handleChat = () => { const text = chatInput.value.trim(); if (text) { addMessage(text, 'user'); chatInput.value = ''; chatInput.disabled = true; chatSendBtn.disabled = true; setTimeout(() => { addMessage(getResponse(text), 'bot'); chatInput.disabled = false; chatSendBtn.disabled = false; chatInput.focus(); }, 1000); } };
+                chatWindow.innerHTML = ''; addMessage(translations[currentLang].friendlyGreeting || "Hey there! Feel free to talk.", 'bot');
+                chatSendBtn.onclick = handleChat;
+                chatInput.onkeypress = (e) => { if (e.key === 'Enter') handleChat(); };
+            }
+            
+            function setupCulturalPage() {
+                const festivalList = document.getElementById('festival-list');
+                if(!festivalList) return;
+                const year = new Date().getFullYear();
+                festivalList.innerHTML = `<li><strong>Navratri:</strong> Early October ${year}</li><li><strong>Dussehra:</strong> Mid-October ${year}</li><li><strong>Diwali:</strong> Late Oct/Early Nov ${year}</li>`;
+                const quotes = [{ text: "You have the right to work, but never to the fruit of work.", author: "Bhagavad Gita" }, { text: "The mind is everything. What you think you become.", author: "Buddha" }, { text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi" }];
+                const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+                document.getElementById('quote-text').textContent = `"${randomQuote.text}"`;
+                document.getElementById('quote-author').textContent = `– ${randomQuote.author}`;
+            }
+            
+            function setupCounselorForm() {
+                const sendBtn = document.getElementById('send-counselor-msg');
+                if (!sendBtn) return;
+                sendBtn.onclick = () => {
+                    const subjectInput = document.getElementById('counselor-subject');
+                    const messageInput = document.getElementById('counselor-message');
+                    const confirmation = document.getElementById('counselor-confirmation');
+                    if (!subjectInput.value.trim() || !messageInput.value.trim()) { alert('Please fill in both subject and message.'); return; }
+                    confirmation.style.display = 'block'; subjectInput.value = ''; messageInput.value = '';
+                    setTimeout(() => confirmation.style.display = 'none', 5000);
+                };
+            }
+            
+            function setupCommunityFeed() {
+                const feedContainer = document.getElementById('feed-container');
+                const createPostModal = document.getElementById('create-post-modal');
+                const createPostForm = document.getElementById('create-post-form');
+                if (!feedContainer) return;
+                const getPosts = () => { let posts = JSON.parse(localStorage.getItem('communityPosts')); if (!posts) { posts = [ { id: Date.now() + 1, author: 'Anonymous Student', text: 'Feeling really overwhelmed with final year projects. Anyone else?', likes: 23, comments: [{author: 'Friend', text: 'You are not alone! It is tough.'}] }, { id: Date.now() + 2, author: 'Anonymous Student', text: 'Just finished an assignment I was procrastinating on!', likes: 47, comments: [] } ]; localStorage.setItem('communityPosts', JSON.stringify(posts)); } return posts; };
+                const savePosts = (posts) => { localStorage.setItem('communityPosts', JSON.stringify(posts)); };
+                const renderFeed = () => { const posts = getPosts(); feedContainer.innerHTML = posts.slice().reverse().map(post => ` <div class="post" data-id="${post.id}"> <div class="post-header">${post.author}</div> <p>${post.text}</p> <div class="post-actions"> <button class="action-btn like-btn"><i class="far fa-heart"></i> <span>${post.likes}</span></button> <button class="action-btn comment-btn"><i class="far fa-comment"></i> <span>${post.comments.length}</span></button> </div> <div class="comments-section"> ${post.comments.map(c => `<div class="comment"><strong>${c.author}</strong>${c.text}</div>`).join('')} <form class="comment-form"> <input type="text" placeholder="Add a comment..." required> <button type="submit" class="btn">Reply</button> </form> </div> </div>`).join(''); };
+                createPostForm.addEventListener('submit', e => { e.preventDefault(); const content = document.getElementById('post-content').value.trim(); if (!content) return; const posts = getPosts(); posts.push({ id: Date.now(), author: 'Anonymous Student', text: content, likes: 0, comments: [] }); savePosts(posts); renderFeed(); createPostModal.classList.remove('visible'); e.target.reset(); });
+                feedContainer.addEventListener('click', e => { const likeBtn = e.target.closest('.like-btn'); if (likeBtn && !likeBtn.classList.contains('liked')) { likeBtn.classList.add('liked'); const countSpan = likeBtn.querySelector('span'); let currentLikes = parseInt(countSpan.textContent); countSpan.textContent = currentLikes + 1; likeBtn.querySelector('i').classList.replace('far', 'fas'); } });
+                feedContainer.addEventListener('submit', e => { if (e.target.classList.contains('comment-form')) { e.preventDefault(); const postId = e.target.closest('.post').dataset.id; const commentInput = e.target.querySelector('input'); const commentText = commentInput.value.trim(); if (!commentText) return; const posts = getPosts(); const post = posts.find(p => p.id == postId); if(post) { post.comments.push({author: 'You', text: commentText}); savePosts(posts); renderFeed(); } } });
+                renderFeed();
+            }
+
+            // --- INITIAL APP START ---
+            (() => {
+                injectHTML(); // Load all HTML into the body
+                if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('signup-page').classList.add('hidden');
+                    document.getElementById('app-wrapper').classList.remove('hidden');
+                    setupMainApp();
+                } else {
+                    document.getElementById('app-wrapper').classList.add('hidden');
+                    setupAuth();
+                    document.getElementById('auth-forms').style.display = 'none';
+                    document.getElementById('signup-auth-forms').style.display = 'none';
+                }
+                applyTheme();
+                changeLanguage(currentLang);
+                document.getElementById('preloader').classList.add('fade-out');
+            })();
+        });
+    </script>
+</body>
+</html>
